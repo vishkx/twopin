@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script> 
+    window.ChatbotConfig = {
+      position: 'bottom-right', // "bottom-right" | "bottom-left"
+      size: "xl", // "sm" | "md" | "lg" | "xl" | "full"
+      initialMessage: 'How can I help you today?',
+      features: {
+        toggleTheme: true,
+        voiceInput: true,
+        attachFiles: true,
+      },
+      theme: {
+        mode: "light", // "dark" | "light"
+        // custom colors
+      },
+      api: {
+        url: "URL",
+        token: "TOKEN",
+        sessionId: "SESSION_ID", // optional
+      }
+    };
+  </script> 
+  <script src="http://localhost:4046/sdk/embed-chatbot.js" async></script> <!-- Responsible for chatbot ui script injection -->
+</body>
+
+</html>

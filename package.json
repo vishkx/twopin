@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:sdk && npm run copy:sdk",
     "build:sdk": "vite build --config vite.sdk.config.ts",
+    "copy:sdk": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('dist/sdk',{recursive:true});fs.readdirSync('dist-sdk').forEach(f=>fs.copyFileSync(path.join('dist-sdk',f),path.join('dist/sdk',f)));\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "preview:sdk": "vite preview --config vite.sdk.config.ts"

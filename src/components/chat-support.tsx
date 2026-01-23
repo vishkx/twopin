@@ -27,6 +27,7 @@ import rehypeRaw from 'rehype-raw';
 import CodeDisplayBlock from "./code-display-block";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
+import { siteConfig } from "@/config";
 
 import { cn, formatFileSize, getFileIcon, getFileStyles, isHTML, isMarkdown } from "@/lib/utils";
 
@@ -91,9 +92,9 @@ interface SpeechRecognition extends EventTarget {
 
 // Add this before the ChatSupport component
 const actionIcons = [
-  { icon: ThumbsUp, type: 'like', tooltip: 'Like' },
-  { icon: ThumbsDown, type: 'dislike', tooltip: 'Dislike' },
-  { icon: Copy, type: 'copy', tooltip: 'Copy message' }
+  { icon: ThumbsUp, type: 'like', tooltip: siteConfig.actions.like },
+  { icon: ThumbsDown, type: 'dislike', tooltip: siteConfig.actions.dislike },
+  { icon: Copy, type: 'copy', tooltip: siteConfig.actions.copy }
 ];
 
 // Memoize expensive components and functions
@@ -270,16 +271,16 @@ export default function ChatSupport() {
         setError(null);
       } else {
         setIsGenerating(false);
-        setError(response.meta.message || 'Something went wrong');
+        setError(response.meta.message || siteConfig.errors.genericError);
         setMessages(prev => [...prev, {
           role: 'assistant',
-          content: response.meta.message || 'Something went wrong'
+          content: response.meta.message || siteConfig.errors.genericError
         }]);
       }
     },
     onError(error) {
       setIsGenerating(false);
-      const errorMessage = error?.message || 'An error occurred while sending the message';
+      const errorMessage = error?.message || siteConfig.errors.sendError;
       setError(errorMessage);
       setMessages(prev => [...prev, {
         role: 'assistant',
@@ -459,7 +460,7 @@ export default function ChatSupport() {
   const handleVoiceInput = () => {
     if (!isRecording) {
       if (!('webkitSpeechRecognition' in window)) {
-        alert('Speech recognition is not supported in this browser.');
+        alert(siteConfig.errors.speechNotSupported);
         return;
       }
 
@@ -536,7 +537,7 @@ export default function ChatSupport() {
             <ChatBubble variant={message.role === "user" ? "sent" : "received"}>
               <ChatBubbleAvatar
                 src=""
-                fallback={message.role === "user" ? "👨🏽" : "🤖"}
+                fallback={message.role === "user" ? siteConfig.avatars.user : siteConfig.avatars.assistant}
               />
               <ChatBubbleMessage className="text-sm w-full">
                 {isHTML(message.content) ? (
@@ -684,7 +685,7 @@ export default function ChatSupport() {
             style={{ willChange: 'opacity' }}
           >
             <ChatBubble variant="received">
-              <ChatBubbleAvatar src="" fallback="🤖" />
+              <ChatBubbleAvatar src="" fallback={siteConfig.avatars.assistant} />
               <ChatBubbleMessage isLoading />
             </ChatBubble>
           </motion.div>
@@ -726,8 +727,8 @@ export default function ChatSupport() {
       className="z-[9999]"
     >
       <ExpandableChatHeader className="bg-muted/60 flex-col text-center justify-center relative">
-        <h1 className="text-lg font-semibold">Chat with our AI ✨</h1>
-        <p className="text-sm">Ask any question for our AI to answer</p>
+        <h1 className="text-lg font-semibold">{siteConfig.chat.title}</h1>
+        <p className="text-sm">{siteConfig.chat.subtitle}</p>
 
         <div className="absolute max-sm:bottom-1 sm:top-2 left-2 group/refresh">
           <Button
@@ -738,7 +739,7 @@ export default function ChatSupport() {
           >
             <RefreshCcw className="size-4 group-hover/refresh:rotate-180 transition-transform duration-300" />
             <span className="w-0 overflow-hidden group-hover/refresh:w-auto group-hover/refresh:pl-1.5 transition-all duration-300">
-              New Chat
+              {siteConfig.chat.newChatButton}
             </span>
           </Button>
         </div>
@@ -793,7 +794,7 @@ export default function ChatSupport() {
             value={input}
             onKeyDown={onKeyDown}
             onChange={handleInputChange}
-            placeholder="Type your message here..."
+            placeholder={siteConfig.chat.placeholder}
             className="min-h-16 resize-none rounded-lg bg-background border-0 p-3 shadow-none focus-visible:ring-0"
           />
           <div className="flex items-center p-3 pt-0 pb-1">
@@ -805,7 +806,7 @@ export default function ChatSupport() {
                 onClick={handlePaperclipClick}
               >
                 <Paperclip className="size-4" />
-                <span className="sr-only">Attach file</span>
+                <span className="sr-only">{siteConfig.fileAttachment.srOnlyLabel}</span>
               </Button>
             )}
 
@@ -826,7 +827,7 @@ export default function ChatSupport() {
                   <Mic className="size-4" />
                 )}
                 <span className="sr-only">
-                  {isRecording ? "Stop Recording" : "Start Recording"}
+                  {isRecording ? siteConfig.actions.stopRecording : siteConfig.actions.startRecording}
                 </span>
               </Button>
             )}
@@ -837,7 +838,7 @@ export default function ChatSupport() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 dark:bg-red-500 opacity-75 animate-ping" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500 dark:bg-red-400" />
                 </span>
-                Listening
+                {siteConfig.voiceRecording.listeningLabel}
               </div>
             )}
 
@@ -847,7 +848,7 @@ export default function ChatSupport() {
               size="sm"
               className="ml-auto gap-1.5"
             >
-              Send Message
+              {siteConfig.chat.sendButton}
               <CornerDownLeft className="size-3.5" />
             </Button>
           </div>

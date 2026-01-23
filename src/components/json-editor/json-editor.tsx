@@ -6,6 +6,7 @@ import { validateJson, formatJson } from "./json-validator";
 import { FileJson, AlertTriangle, Save } from "lucide-react";
 import { useConfig } from "@/contexts/ConfigContext";
 import { toast, Toaster } from "sonner";
+import { UsageSnippet } from "./usage-snippet";
 
 export function JsonEditor() {
   const { config, setConfig } = useConfig();
@@ -77,7 +78,7 @@ export function JsonEditor() {
   };
 
   return (
-    <div className="space-y-4 p-6 h-screen w-full">
+    <div className="space-y-4 p-6 h-screen w-full overflow-y-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <FileJson className="h-5 w-5" />
@@ -106,7 +107,7 @@ export function JsonEditor() {
           value={value}
           onChange={(e) => handleChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          rows={25}
+          rows={20}
           className="font-mono resize-y"
           placeholder="Enter JSON here..."
           spellCheck={false}
@@ -119,6 +120,9 @@ export function JsonEditor() {
           </Alert>
         )}
       </div>
+
+      {/* Usage Code Snippet Section */}
+      <UsageSnippet configJson={value} />
 
       <Toaster
         position="bottom-left"

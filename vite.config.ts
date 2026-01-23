@@ -4,7 +4,7 @@ import { defineConfig } from "vite"
 
 export default defineConfig({
   plugins: [react()],
-  base: '/chatbot', // Set base path for this app
+  base: '/', // Root deployment for Vercel
   build: {
     outDir: 'dist',
     sourcemap: false,

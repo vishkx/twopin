@@ -135,3 +135,18 @@ tabs.forEach((tab, i) => {
     next.focus();
   });
 });
+
+// The star count, from the first star on. Without an answer the button simply has no number.
+async function stars() {
+  let count = Number(sessionStorage.getItem("stars"));
+  if (!count) {
+    const answer = await fetch("https://api.github.com/repos/vishkx/twopin");
+    if (!answer.ok) return;
+    count = (await answer.json()).stargazers_count;
+    sessionStorage.setItem("stars", String(count));
+  }
+  if (!(count > 0)) return;
+  one("#stars").textContent = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(count);
+  one("#stars").removeAttribute("hidden");
+}
+stars().catch(() => {});

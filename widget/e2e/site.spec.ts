@@ -3,6 +3,25 @@ import { expect, test } from "@playwright/test";
 
 test.use({ baseURL: "http://localhost:4813" });
 
+const GITHUB = "https://api.github.com/repos/vishkx/twopin";
+const starred = (count: number) => ({ json: { stargazers_count: count }, headers: { "access-control-allow-origin": "*" } });
+// Never asks the real GitHub
+test.beforeEach(({ page }) => page.route(GITHUB, (route) => route.fulfill(starred(1234))));
+
+test("shows the GitHub stars once there are some", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#stars")).toHaveText("1.2K");
+  await expect(page.getByRole("link", { name: "Star Twopin on GitHub 1.2K" })).toBeVisible();
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.route(GITHUB, (route) => route.fulfill(starred(0)));
+  const asked = page.waitForResponse(GITHUB);
+  await page.reload();
+  await asked;
+  await expect(page.getByRole("link", { name: "Star Twopin on GitHub" })).toBeVisible();
+  await expect(page.locator("#stars")).toBeHidden();
+});
+
 test("the demo plays a conversation on each sample site", async ({ page }) => {
   test.slow();
   const errors: string[] = [];

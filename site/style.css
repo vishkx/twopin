@@ -17,6 +17,7 @@ a{color:inherit;text-underline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;z-index:9}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-weight:400;font-size:15px}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.top .home{display:flex;align-items:center;gap:10px;min-height:44px}.top .home:hover{text-decoration:none}
 .top .gh{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:rgb(255 255 255/.14);font-weight:500;transition:background .2s}
 .top .gh:hover{background:rgb(255 255 255/.24);text-decoration:none}
 #stars{border-left:1px solid rgb(255 255 255/.3);padding-left:10px;font-variant-numeric:tabular-nums}

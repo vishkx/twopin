@@ -22,6 +22,15 @@ test("shows the GitHub stars once there are some", async ({ page }) => {
   await expect(page.locator("#stars")).toBeHidden();
 });
 
+test("the logo starts the page again from the top", async ({ page }) => {
+  await page.goto("/#settings");
+  await page.getByRole("button", { name: "Bike shop" }).click();
+  await page.getByRole("link", { name: "Twopin", exact: true }).click();
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("button", { name: "Hotel" })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
 test("the demo plays a conversation on each sample site", async ({ page }) => {
   test.slow();
   const errors: string[] = [];

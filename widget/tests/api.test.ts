@@ -81,7 +81,10 @@ test("the request matches the documented shape", async () => {
   expect(await text(ask(make({ headers }), hello, "s1", never))).toBe("ok");
   expect(seen![0]).toBe("/chat");
   expect(JSON.parse(seen![1].body as string)).toEqual({ messages: hello, session_id: "s1", stream: true });
-  expect(seen![1].headers).toMatchObject({ Authorization: "Bearer short" });
+  const sent = () => Object.fromEntries(seen![1].headers as Headers);
+  expect(sent()).toEqual({ authorization: "Bearer short", "content-type": "application/json" });
+  await text(ask(make({ headers: () => new Headers({ "X-A": "1" }) }), hello, "s1", never));
+  expect(sent()).toMatchObject({ "x-a": "1" });
 });
 
 test("a network failure says it never arrived", async () => {

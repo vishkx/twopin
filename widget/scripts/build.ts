@@ -50,4 +50,6 @@ await Promise.all([
   one("old/embed.ts", "sdk/embed-chatbot.js", "iife", version),
   one("old/bundle.ts", "sdk/chatbot.bundle.js", "iife", version),
 ]);
+// For pages that load the old script with the new config
+for (const file of ["core.js", "markdown.js"]) cpSync(resolve(out, "v1", file), resolve(out, "sdk/v1", file));
 cpSync(resolve(dir, "static"), resolve(out, "sdk"), { recursive: true });

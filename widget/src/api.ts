@@ -75,9 +75,10 @@ async function post(
 ): Promise<Response> {
   return reach(async () => {
     const headers = await readHeaders(settings);
+    if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
     return fetch(settings.endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...headers },
+      headers,
       body: JSON.stringify({ messages, session_id: sessionId, stream: true }),
       signal,
     });
@@ -100,9 +101,9 @@ export async function reach(
   }
 }
 
-export async function readHeaders(settings: Settings): Promise<Record<string, string>> {
+export async function readHeaders(settings: Settings): Promise<Headers> {
   const { headers } = settings;
-  return (typeof headers === "function" ? await headers() : headers) ?? {};
+  return new Headers((typeof headers === "function" ? await headers() : headers) ?? {});
 }
 
 /** Reads a reply by its content type: JSON, an event stream or plain text. */

@@ -296,3 +296,18 @@ test("the microphone stops when the page switches voice off", async ({ page }) =
   await page.evaluate(() => (window as any).ChatbotWidget.update({ voice: false }));
   await expect.poll(() => page.evaluate("listening")).toBe(0);
 });
+
+test("a Content-Type meant for messages doesn't break uploads", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).ChatbotConfig = { headers: { "Content-Type": "application/json", "X-A": "1" } };
+  });
+  await openChat(page, "/styled");
+  const request = page.waitForRequest("**/api/upload");
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("hi") });
+  const headers = (await request).headers();
+  expect(headers["content-type"]).toMatch(/^multipart\/form-data; boundary=/);
+  expect(headers["x-a"]).toBe("1");
+  await expect(page.locator(".uploads li.done")).toHaveCount(1);
+});

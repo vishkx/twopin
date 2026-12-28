@@ -220,11 +220,14 @@ export function Composer({
 }
 
 async function send(file: File, settings: Settings, signal: AbortSignal): Promise<FileRef> {
+  const headers = await readHeaders(settings);
+  // The browser sets its own, with the boundary between the parts
+  headers.delete("Content-Type");
   const body = new FormData();
   body.append("file", file);
   const response = await fetch(settings.uploadUrl, {
     method: "POST",
-    headers: await readHeaders(settings),
+    headers,
     body,
     signal,
   });

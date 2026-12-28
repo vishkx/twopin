@@ -1,6 +1,8 @@
 /* !important here beats any rule of the page, and the page can't undo it */
 :host {
   all: initial !important;
+  /* Only used with data-font="inherit" */
+  font-family: inherit !important;
   position: fixed !important;
   width: 0 !important;
   height: 0 !important;

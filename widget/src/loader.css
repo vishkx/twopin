@@ -1,0 +1,115 @@
+/* !important here beats any rule of the page, and the page can't undo it */
+:host {
+  all: initial !important;
+  position: fixed !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 2147483000 !important;
+}
+.chat {
+  --bg: #fff;
+  --fg: #252525;
+  --soft: #f4f4f5;
+  --dim: #6b6b6b;
+  --line: #e5e5e5;
+  --card: #fff;
+  --bad: #c4281c;
+  --bad-line: #f0c4bf;
+  --bad-soft: #fdf5f4;
+  --accent: #252525;
+  --on-accent: #fff;
+  color-scheme: light;
+  color: var(--fg);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: start;
+  -webkit-text-size-adjust: 100%;
+}
+.chat.dark {
+  --bg: #1b1b1b;
+  --fg: #fafafa;
+  --soft: #2c2c2c;
+  --dim: #a8a8a8;
+  --line: #353535;
+  --card: #242424;
+  --bad: #ff7b6e;
+  --bad-line: #5e3531;
+  --bad-soft: #281d1c;
+  --accent: #ebebeb;
+  --on-accent: #1b1b1b;
+  color-scheme: dark;
+}
+@media print {
+  .chat {
+    display: none;
+  }
+}
+.launcher {
+  all: unset;
+  box-sizing: border-box;
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  -webkit-tap-highlight-color: transparent;
+}
+.left .launcher {
+  right: auto;
+  left: calc(20px + env(safe-area-inset-left));
+}
+.launcher:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.launcher svg {
+  grid-area: 1 / 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.launcher rect {
+  fill: currentColor;
+  stroke: none;
+}
+.launcher[aria-expanded="true"] .mark,
+.launcher[aria-expanded="false"] .down {
+  opacity: 0;
+}
+.launcher[aria-busy="true"] rect {
+  opacity: 0.4;
+}
+.problem {
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  max-width: 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.left .problem {
+  right: auto;
+  left: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launcher,
+  .launcher svg {
+    transition:
+      transform 0.2s ease-out,
+      opacity 0.15s ease-out;
+  }
+  .launcher:hover {
+    transform: scale(1.05);
+  }
+}

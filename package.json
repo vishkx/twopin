@@ -3,10 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "workspaces": [
+    "widget"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build:sdk && npm run copy:sdk",
+    "build": "vite build && npm run build:sdk && npm run copy:sdk && npm run build:widget",
     "build:sdk": "vite build --config vite.sdk.config.ts",
+    "build:widget": "cd widget && bun run build && node -e \"require('fs').cpSync('dist','../dist',{recursive:true})\"",
     "copy:sdk": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('dist/sdk',{recursive:true});fs.readdirSync('dist-sdk').forEach(f=>fs.copyFileSync(path.join('dist-sdk',f),path.join('dist/sdk',f)));\"",
     "lint": "eslint .",
     "test": "bun test tests",

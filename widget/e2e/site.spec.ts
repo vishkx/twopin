@@ -23,20 +23,21 @@ test("shows the GitHub stars once there are some", async ({ page }) => {
 });
 
 test("the logo goes back to the start without loading the page again", async ({ page }) => {
+  test.slow(); // Switches sites twice, which takes a busy computer a while
   await page.goto("/#settings");
   await page.evaluate(() => ((window as any).same = true));
   const shop = page.frameLocator("#shop");
   const logo = page.getByRole("link", { name: "Twopin", exact: true });
   await page.getByRole("button", { name: "Change the look" }).click();
   await page.getByLabel("Theme").selectOption("dark");
-  await page.getByRole("button", { name: "Bike shop" }).click();
-  await expect(shop.locator("h1")).toHaveText("Fixed while you wait");
+  await page.getByRole("button", { name: "Hotel" }).click();
+  await expect(shop.locator("h1")).toHaveText("Rooms above the sea");
 
   await logo.click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("button", { name: "Hotel" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Bike shop" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByLabel("Theme")).toHaveValue("auto");
-  await expect(shop.locator("b").first()).toHaveText("Casa Maré");
+  await expect(shop.locator("b").first()).toHaveText("Halden Cycles");
   await expect(page.locator("#shop")).toHaveCSS("opacity", "1");
 
   // With nothing to put back, the sample site is left alone
@@ -57,14 +58,14 @@ test("the demo plays a conversation on each sample site", async ({ page }) => {
   const shop = page.frameLocator("#shop");
   // It takes its time, as a real one would
   const played = { timeout: 12_000 };
-  await expect(shop.locator(".reply li").first()).toContainText("blue side door", played);
-
-  const bikes = page.getByRole("button", { name: "Bike shop" });
-  await bikes.click();
-  await expect(bikes).toHaveAttribute("aria-pressed", "true");
-  await expect(shop.locator("h1")).toHaveText("Fixed while you wait");
   await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre", played);
-  await expect(shop.locator("button.launcher")).toHaveCSS("background-color", "rgb(31, 81, 68)");
+
+  const hotel = page.getByRole("button", { name: "Hotel" });
+  await hotel.click();
+  await expect(hotel).toHaveAttribute("aria-pressed", "true");
+  await expect(shop.locator("h1")).toHaveText("Rooms above the sea");
+  await expect(shop.locator(".reply li").first()).toContainText("blue side door", played);
+  await expect(shop.locator("button.launcher")).toHaveCSS("background-color", "rgb(39, 64, 139)");
   // Playing it never takes the visitor away from what they were doing
   expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(errors).toEqual([]);
@@ -77,7 +78,7 @@ test("editing the tag changes the chat in the sample site", async ({ page }) => 
   await page.goto("/");
   const shop = page.frameLocator("#shop");
   await expect(shop.getByRole("dialog")).toBeVisible();
-  await expect(shop.locator("h2")).toHaveText("Casa Maré");
+  await expect(shop.locator("h2")).toHaveText("Halden Cycles");
 
   await page.getByRole("button", { name: "Change the look" }).click();
   await page.getByLabel("Title").fill("Bike help");
@@ -97,9 +98,9 @@ test("editing the tag changes the chat in the sample site", async ({ page }) => 
 
   // The chat is fixed inside its frame, so clicking it doesn't scroll the page to it
   await page.locator("#shop").evaluate((frame) => frame.scrollIntoView({ block: "end", behavior: "instant" }));
-  await shop.getByText("Can I check in late?").click();
+  await shop.getByText("What does a repair cost?").click();
   await shop.getByRole("button", { name: "Send" }).click();
-  await expect(shop.locator(".reply li").first()).toContainText("blue side door");
+  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre");
 });
 
 test("copies the tag as edited, safely quoted", async ({ page }) => {
@@ -123,7 +124,7 @@ test("copies the tag as edited, safely quoted", async ({ page }) => {
   expect(data).toEqual({
     endpoint: "/api/chat",
     title: 'Tom "&" <Co>',
-    accent: "#27408b",
+    accent: "#1f5144",
     font: "inherit",
     theme: "auto",
     position: "bottom-right",

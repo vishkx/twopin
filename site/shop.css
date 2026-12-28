@@ -6,7 +6,7 @@ nav{display:flex;justify-content:space-between;padding:24px 28px;position:relati
 nav span{display:flex;gap:20px;font-size:15px}
 b{font:var(--name)}
 .words{padding:clamp(0px,2vh,20px) 28px 0;position:relative;z-index:1}
-h1{font:var(--title);letter-spacing:var(--track,0);margin:0 0 12px;max-width:var(--fit,6em);text-wrap:balance}
+h1{font:var(--title);letter-spacing:var(--track,0);margin:0 0 16px;max-width:var(--fit,6em);text-wrap:balance}
 p{margin:0;max-width:17em;text-wrap:balance}
 /* Sized by height, with ground that carries on past the edge of the drawing */
 svg{display:none;position:absolute;left:0;bottom:0;height:55%;overflow:visible}

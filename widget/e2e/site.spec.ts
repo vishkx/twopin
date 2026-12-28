@@ -172,3 +172,90 @@ test("the first screen fills a big monitor", async ({ page, isMobile }) => {
   expect(bottom).toBeGreaterThanOrEqual(959);
   expect(width).toBeGreaterThan(1600);
 });
+
+test("copies only what the tag shows until the look is changed", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => void ((window as any).copied = text) },
+    });
+  });
+  const copied = async () => {
+    await page.getByRole("button", { name: "Copy script tag" }).click();
+    return page.evaluate(() => (window as any).copied);
+  };
+  await page.goto("/");
+  await page.getByLabel("Your chat address").fill("/chat");
+  expect(await copied()).toBe('<script async src="https://twopin.vishkx.com/v1.js"\n  data-endpoint="/chat"></script>');
+  const look = page.getByRole("button", { name: "Change the look" });
+  await look.click();
+  expect(await copied()).toContain('data-title="Halden Cycles"');
+  await page.getByLabel("Theme").selectOption("dark");
+  await look.click();
+  expect(await copied()).toContain('data-theme="dark"');
+});
+
+test("the plug stays in the sample site, and links in the header show focus", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Side by side on wide screens only");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [[1280, 650], [1519, 742], [1905, 959]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const pins = () =>
+      page.evaluate(() => {
+        const tag = document.querySelector(".tag")!;
+        const box = tag.getBoundingClientRect();
+        const [a, b] = ["::before", "::after"].map((pin) => box.top + parseFloat(getComputedStyle(tag, pin).top));
+        return { a, b, middle: box.top + box.height / 2, end: document.querySelector(".win")!.getBoundingClientRect().bottom };
+      });
+    // In the middle of the closed tag
+    const closed = await pins();
+    expect(Math.abs((closed.a + closed.b + 14) / 2 - closed.middle)).toBeLessThan(8);
+    await page.getByRole("button", { name: "Change the look" }).click();
+    const opened = await pins();
+    expect(opened.b + 14).toBeLessThan(opened.end - 20);
+  }
+  const logo = page.getByRole("link", { name: "Twopin", exact: true });
+  await page.keyboard.press("Shift+Tab");
+  await logo.focus();
+  await expect(logo).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
+
+test("the chat leaves the words of the sample site readable", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The chat fills a phone");
+  test.slow(); // Loads five sample sites
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1121, height: 800 });
+  await page.goto("/");
+  const shop = page.frameLocator("#shop");
+  const covered = () =>
+    shop.locator("body").evaluate((body) => {
+      const chat = body.querySelector("chat-widget")!.shadowRoot!.querySelector("[role=dialog]")!.getBoundingClientRect();
+      return ["b", "h1"].filter((name) => {
+        const range = document.createRange();
+        range.selectNodeContents(body.querySelector(name)!);
+        const text = range.getBoundingClientRect();
+        return text.right > chat.left && text.left < chat.right;
+      });
+    });
+  for (const [name, title] of [["Record shop", "Nightjar Records"], ["Hotel", "Casa Maré"], ["Pottery studio", "Kiln Street"], ["Bike shop", "Halden Cycles"]]) {
+    await page.getByRole("button", { name }).click();
+    await expect(shop.locator("b").first()).toHaveText(title);
+    await expect(shop.getByRole("dialog")).toBeVisible();
+    await expect.poll(covered, name).toEqual([]);
+  }
+  await page.getByRole("button", { name: "Change the look" }).click();
+  await page.getByLabel("Position").selectOption("bottom-left");
+  await expect(shop.locator(".chat.left")).toHaveCount(1);
+  await expect.poll(covered).toEqual([]);
+});
+
+test("picking the sample site that is already there leaves its chat alone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const shop = page.frameLocator("#shop");
+  await expect(shop.getByRole("dialog")).toBeVisible();
+  await shop.locator("body").evaluate(() => ((window as any).same = true));
+  await page.getByRole("button", { name: "Bike shop" }).click();
+  await page.waitForTimeout(500);
+  expect(await shop.locator("body").evaluate(() => (window as any).same)).toBe(true);
+});

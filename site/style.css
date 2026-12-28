@@ -15,9 +15,15 @@ a{color:inherit;text-underline-offset:3px}
 .top,.hero{background:var(--ground);color:#fff;transition:background-color .6s}
 .top .in{display:flex;align-items:center;gap:10px;height:76px;font-weight:600}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;z-index:9}
-.top nav{margin-left:auto;display:flex;gap:28px;font-weight:400;font-size:15px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-weight:400;font-size:15px}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline}
-.mark{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.top .home{display:flex;align-items:center;gap:10px;min-height:44px}.top .home:hover{text-decoration:none}
+.top .gh{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:rgb(255 255 255/.14);font-weight:500;transition:background .2s}
+.top .gh:hover{background:rgb(255 255 255/.24);text-decoration:none}
+#stars{border-left:1px solid rgb(255 255 255/.3);padding-left:10px;font-variant-numeric:tabular-nums}
+/* For screen readers only */
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mark{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .mark rect{fill:currentColor;stroke:none}
 /* The first screen: words and tag on the left, plugged into a real site on the right */
 .hero .in{display:grid;grid-template:"pitch win" auto "tag win" 1fr/minmax(0,1fr) minmax(0,1.38fr);column-gap:52px;padding-block:8px 48px;align-items:start}
@@ -112,4 +118,4 @@ td{border-top:1px solid var(--line);padding:14px 24px 14px 0;vertical-align:top}
  .shows,dl{grid-template-columns:minmax(0,1fr);gap:32px}.pic{padding:20px}.hand{padding:28px 0 0}pre{padding:20px;font-size:13px}td{padding-block:12px}
  .tag{padding:18px}.code{font-size:13px}.code div{column-gap:12px;padding-left:0}.code #more>div{padding-left:0}.code input[type=text]{padding-inline:8px}.code select{padding-inline:4px}
 }
-@media(max-width:359px){.code div:not(.o,.src,#more){grid-template-columns:1fr;row-gap:4px;margin-bottom:4px}}
+@media(max-width:359px){.top nav a:not(.gh){display:none}.code div:not(.o,.src,#more){grid-template-columns:1fr;row-gap:4px;margin-bottom:4px}}

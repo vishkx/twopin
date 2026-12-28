@@ -20,6 +20,8 @@ bun run --cwd widget size
 cd widget && bunx playwright install && bunx playwright test
 ```
 
+By sending a pull request you agree that your work is shared under the [MIT licence](LICENSE).
+
 ## Where things are
 
 | Folder | What it is |

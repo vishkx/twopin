@@ -25,11 +25,10 @@ test("editing the tag changes the chat in the sample shop", async ({ page, isMob
   await expect(shop.locator(".chat.dark")).toHaveCount(1);
   await page.getByLabel("Position").selectOption("bottom-left");
   await expect(shop.locator(".chat.left")).toHaveCount(1);
-  const mint = page.getByRole("button", { name: "Mint" });
-  await mint.click();
-  await expect(mint).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".stage")).toHaveCSS("background-color", "rgb(79, 209, 161)");
-  await expect(launcher).toHaveCSS("background-color", "rgb(79, 209, 161)");
+  const plum = page.getByRole("button", { name: "Plum" });
+  await plum.click();
+  await expect(plum).toHaveAttribute("aria-pressed", "true");
+  await expect(launcher).toHaveCSS("background-color", "rgb(109, 46, 91)");
 
   await toShop();
   await shop.getByText("What does it cost?").click();
@@ -58,8 +57,8 @@ test("copies the tag as edited, safely quoted", async ({ page }) => {
   expect(data).toEqual({
     endpoint: "/api/chat",
     title: 'Tom "&" <Co>',
-    accent: "#ffb224",
-    theme: "light",
+    accent: "#1f5144",
+    theme: "auto",
     position: "bottom-right",
   });
 });
@@ -75,6 +74,11 @@ test("server examples switch by mouse and keyboard", async ({ page }) => {
 });
 
 test("fits the screen and passes the accessibility checks", async ({ page }) => {
+  test.slow(); // Loads the page four times and checks it twice
+  const look = async () => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  };
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 860, 1280]) {
     await page.setViewportSize({ width, height: 800 });
@@ -82,6 +86,8 @@ test("fits the screen and passes the accessibility checks", async ({ page }) => 
     await expect(page.frameLocator("#shop").locator("button.launcher")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  await look();
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await expect(page.frameLocator("#shop").locator(".chat.dark")).toHaveCount(1);
+  await look();
 });

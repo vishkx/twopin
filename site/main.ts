@@ -1,13 +1,13 @@
-import "@fontsource-variable/gabarito";
-import "@fontsource-variable/spline-sans-mono";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 
 const SCRIPT = "https://chatbot.vishkx.com/v1.js";
 const COLOURS = {
-  Marigold: "#ffb224",
-  Sky: "#5cb8ff",
-  Mint: "#4fd1a1",
-  Coral: "#ff7d6b",
-  Cobalt: "#2f55e0",
+  Forest: "#1f5144",
+  Graphite: "#1d1d1f",
+  Midnight: "#27408b",
+  Plum: "#6d2e5b",
+  Copper: "#a5522f",
 };
 
 const all = <T extends Element>(selector: string) =>
@@ -16,7 +16,7 @@ const one = <T extends Element>(selector: string) => document.querySelector<T>(s
 
 const fields = all<HTMLInputElement | HTMLSelectElement>("[data-k]");
 const shop = one<HTMLIFrameElement>("#shop");
-let accent = COLOURS.Marigold;
+let accent = COLOURS.Forest;
 
 /** The settings in the tag, in the order they are shown */
 function values(): Record<string, string> {
@@ -34,17 +34,7 @@ function show() {
   shop.contentWindow?.postMessage(values(), location.origin);
 }
 
-const sizes = CSS.supports("field-sizing", "content");
-for (const field of fields) {
-  const fit = () => {
-    if (!sizes && field instanceof HTMLInputElement) field.style.width = `${field.value.length + 3}ch`;
-  };
-  fit();
-  field.addEventListener("input", () => {
-    fit();
-    show();
-  });
-}
+for (const field of fields) field.addEventListener("input", show);
 
 for (const [name, colour] of Object.entries(COLOURS)) {
   const button = document.createElement("button");

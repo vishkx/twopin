@@ -16,8 +16,8 @@
     "site": {
       "name": "chat-widget-site",
       "dependencies": {
-        "@fontsource-variable/gabarito": "^6.0.0",
-        "@fontsource-variable/spline-sans-mono": "^6.0.1",
+        "@fontsource-variable/geist": "^6.0.1",
+        "@fontsource-variable/geist-mono": "^6.0.1",
       },
       "devDependencies": {
         "typescript": "^7.1.2",
@@ -61,9 +61,9 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.4.1", "", { "dependencies": { "@eslint/core": "^0.17.0", "levn": "^0.4.1" } }, "sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA=="],
 
-    "@fontsource-variable/gabarito": ["@fontsource-variable/gabarito@6.0.0", "", {}, "sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA=="],
+    "@fontsource-variable/geist": ["@fontsource-variable/geist@6.0.1", "", {}, "sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw=="],
 
-    "@fontsource-variable/spline-sans-mono": ["@fontsource-variable/spline-sans-mono@6.0.1", "", {}, "sha512-UJbWEMOmrYJa3h0aYTyJhmkBd2FVuESf14aGi2XDtECVjuJNKmPADD/UmlWdKrzi7Wbi6GTzOuZIkTPDUPqgJA=="],
+    "@fontsource-variable/geist-mono": ["@fontsource-variable/geist-mono@6.0.1", "", {}, "sha512-Co7agl6kVwqt2vxr8w+FNJ00PeGAwctARJOR4zEVJfQwRxIl88ZZ65CmnUhDABkdnWKF3JLh1hLUYXQCiBc8JA=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.1", "", {}, "sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA=="],
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chatbot UI SDK: plug a chat into any website</title>
+<title>Twopin: plug a chat into any website</title>
 <meta name="description" content="Add an AI chat to any website with one script tag. Free, open source, and it talks to your own backend.">
 <link rel="canonical" href="https://chatbot.vishkx.com/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -18,19 +18,19 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="in top"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.200 0 9 3.500 9 8.400s-3.800 8.400-9 8.400c-1.300 0-2.500-.2-3.600-.6L4 21l1-4.100c-1.300-1.500-2-3.300-2-5.500C3 6.500 6.800 3 12 3Z"/><rect x="8.300" y="8.600" width="2.200" height="5.600" rx="1.100"/><rect x="13.500" y="8.600" width="2.200" height="5.600" rx="1.100"/></svg>Chatbot UI SDK
-<nav aria-label="This page"><a href="#backend">Backend</a><a href="#built-in">What's built in</a><a href="#settings">Settings</a><a href="https://github.com/vishkx/chatbot-ui-sdk">GitHub</a></nav></header>
+<header class="in top"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.200 0 9 3.500 9 8.400s-3.800 8.400-9 8.400c-1.300 0-2.500-.2-3.600-.6L4 21l1-4.100c-1.300-1.500-2-3.300-2-5.500C3 6.500 6.800 3 12 3Z"/><rect x="8.300" y="8.600" width="2.200" height="5.600" rx="1.100"/><rect x="13.500" y="8.600" width="2.200" height="5.600" rx="1.100"/></svg>Twopin
+<nav aria-label="This page"><a href="#backend">Backend</a><a href="#built-in">What's built in</a><a href="#settings">Settings</a><a href="https://github.com/vishkx/twopin">GitHub</a></nav></header>
 <main id="main">
 <div class="in"><h1>Plug a chat into any website</h1><p class="lead">Paste one script tag and point it at your own backend. Change the tag below and watch the chat on the sample shop follow.</p></div>
 <div class="stage"><div class="in">
  <div class="tag"><div class="code">
   <div class="o"><span class="k">&lt;script async</span></div>
-  <div><span class="k">src=</span>"https://chatbot.vishkx.com/v1.js"</div>
+  <div class="src"><span class="k">src=</span><span>"https://chatbot.vishkx.com/v1.js"</span></div>
   <div><span class="k">data-endpoint=</span><input type="text" data-k="endpoint" aria-label="Your chat address" value="/api/chat"></div>
   <div><span class="k">data-title=</span><input type="text" data-k="title" aria-label="Title" value="Halden Cycles"></div>
   <div><span class="k">data-greeting=</span><input type="text" data-k="greeting" aria-label="Greeting" value="Hi. What needs fixing?"></div>
   <div><span class="k">data-accent=</span><span class="sw" role="group" aria-label="Accent colour"></span></div>
-  <div><span class="k">data-theme=</span><select data-k="theme" aria-label="Theme"><option>light</option><option>dark</option><option>auto</option></select></div>
+  <div><span class="k">data-theme=</span><select data-k="theme" aria-label="Theme"><option>auto</option><option>light</option><option>dark</option></select></div>
   <div><span class="k">data-position=</span><select data-k="position" aria-label="Position"><option>bottom-right</option><option>bottom-left</option></select></div>
   <div class="o"><span class="k">&gt;&lt;/script&gt;</span></div></div>
   <div class="go"><button class="btn" id="copy">Copy script tag</button><span role="status" id="said">Paste it before &lt;/body&gt;</span></div>
@@ -101,6 +101,6 @@ def chat(body: dict):
 <tr><td><code>data-voice</code></td><td><code>false</code> hides the microphone</td></tr>
 <tr><td><code>data-storage</code></td><td>Keep the chat for the <code>tab</code>, the <code>browser</code> or <code>none</code></td></tr></table></div></section>
 </main>
-<div class="foot"><footer class="in">Free and open source under the MIT licence. <a href="https://github.com/vishkx/chatbot-ui-sdk">See the code on GitHub</a>. Already using the older script? It keeps working. <a href="/licences.txt">Licences</a></footer></div>
+<div class="foot"><footer class="in">Made by <a href="https://vishkx.com">Vishal</a>. Free and open source under the <a href="https://github.com/vishkx/twopin/blob/main/LICENSE">MIT licence</a>. Already using the older script? It keeps working. <a href="/licences.txt">Credits</a></footer></div>
 </body>
 </html>

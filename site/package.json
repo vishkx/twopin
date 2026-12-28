@@ -8,12 +8,12 @@
     "preview": "vite preview --outDir ../dist",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "@fontsource-variable/gabarito": "^6.0.0",
-    "@fontsource-variable/spline-sans-mono": "^6.0.1"
-  },
   "devDependencies": {
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1"
   }
 }

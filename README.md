@@ -1,4 +1,4 @@
-# Chatbot UI SDK
+# Twopin
 
 Plug a chat into any website with one script tag. It talks to your own backend, so you choose the AI and keep the key.
 
@@ -120,8 +120,8 @@ There is also `close()`, `toggle()`, `off(event, listener)` and `destroy()`. Eve
 ## Host it yourself
 
 ```bash
-git clone https://github.com/vishkx/chatbot-ui-sdk.git
-cd chatbot-ui-sdk
+git clone https://github.com/vishkx/twopin.git
+cd twopin
 bun install
 bun run build
 ```
@@ -136,4 +136,16 @@ Sites using `/sdk/embed-chatbot.js` keep working with the same config and the sa
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
-[MIT licence](LICENSE)
+## Licence and credits
+
+Made by [Vishal](https://vishkx.com). [MIT licence](LICENSE): use it, change it and sell what you build with it. Just keep the licence notice with the code. A link back is welcome but not required.
+
+It includes:
+
+- [Preact](https://preactjs.com) and [marked](https://marked.js.org), MIT
+- Icons from [Lucide](https://lucide.dev), ISC
+- [Geist](https://vercel.com/font), on the demo site only, SIL Open Font License
+
+Their full texts are in [licences.txt](https://chatbot.vishkx.com/licences.txt), and the built files point to it.
+
+OpenAI is a trademark of its owner. This project isn't connected to or endorsed by them.

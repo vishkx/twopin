@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "vite";
 
 const dir = resolve(import.meta.dir, "..");
 const out = resolve(dir, "dist");
+
+const NOTICE = "/*! Twopin, MIT licence. Credits: https://chatbot.vishkx.com/licences.txt */\n";
 
 /** Each file stands alone: none of them imports another */
 async function one(entry: string, file: string, format: "es" | "iife", version = "") {
@@ -25,7 +27,10 @@ async function one(entry: string, file: string, format: "es" | "iife", version =
       },
     },
   });
-  return readFileSync(resolve(out, file));
+  // Minifying drops comments, and the licence has to travel with the code
+  const code = readFileSync(resolve(out, file), "utf8");
+  writeFileSync(resolve(out, file), NOTICE + code);
+  return NOTICE + code;
 }
 
 rmSync(out, { recursive: true, force: true });

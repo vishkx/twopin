@@ -51,7 +51,7 @@ jobs:
             echo "Try $try didn't finish"
             sudo pkill -9 -x 'apt-get|dpkg' || true
             sleep 2
-            sudo dpkg --configure -a
+            sudo dpkg --configure -a || true
           done
           exit 1
         working-directory: widget

@@ -53,7 +53,7 @@ test("copies the tag as edited, safely quoted", async ({ page }) => {
     const script = html.querySelector("script")!;
     return { src: script.getAttribute("src"), data: { ...script.dataset } };
   });
-  expect(src).toBe("https://chatbot.vishkx.com/v1.js");
+  expect(src).toBe("https://twopin.vishkx.com/v1.js");
   expect(data).toEqual({
     endpoint: "/api/chat",
     title: 'Tom "&" <Co>',

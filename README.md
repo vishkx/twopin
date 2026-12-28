@@ -2,7 +2,7 @@
 
 Plug a chat into any website with one script tag. It talks to your own backend, so you choose the AI and keep the key.
 
-**[Try the demo](https://chatbot.vishkx.com)**
+**[Try the demo](https://twopin.vishkx.com)**
 
 ![The script tag beside a sample shop with the chat open](site/public/share.png)
 
@@ -11,7 +11,7 @@ Plug a chat into any website with one script tag. It talks to your own backend, 
 Paste this before `</body>`:
 
 ```html
-<script async src="https://chatbot.vishkx.com/v1.js" data-endpoint="/api/chat"></script>
+<script async src="https://twopin.vishkx.com/v1.js" data-endpoint="/api/chat"></script>
 ```
 
 Then answer at that address. With Express and the OpenAI client:
@@ -130,7 +130,7 @@ Serve `dist/v1.js` and the `dist/v1/` folder from the same place, and point the 
 
 ## The older script
 
-Sites using `/sdk/embed-chatbot.js` keep working with the same config and the same backend, and get the new design. For new sites use `v1.js`.
+Sites using `/sdk/embed-chatbot.js` keep working with the same config and the same backend, and get the new design. The scripts also stay at their first address, `chatbot.vishkx.com`. For new sites use `v1.js`.
 
 ## Work on it
 
@@ -146,6 +146,6 @@ It includes:
 - Icons from [Lucide](https://lucide.dev), ISC
 - [Geist](https://vercel.com/font), on the demo site only, SIL Open Font License
 
-Their full texts are in [licences.txt](https://chatbot.vishkx.com/licences.txt), and the built files point to it.
+Their full texts are in [licences.txt](https://twopin.vishkx.com/licences.txt), and the built files point to it.
 
 OpenAI is a trademark of its owner. This project isn't connected to or endorsed by them.

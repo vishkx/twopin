@@ -1,7 +1,7 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 
-const SCRIPT = "https://chatbot.vishkx.com/v1.js";
+const SCRIPT = "https://twopin.vishkx.com/v1.js";
 const COLOURS = {
   Forest: "#1f5144",
   Graphite: "#1d1d1f",

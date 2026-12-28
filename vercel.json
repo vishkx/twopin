@@ -4,6 +4,14 @@
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "chatbot.vishkx.com" }],
+      "destination": "https://twopin.vishkx.com/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/sdk/(.*)",

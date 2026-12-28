@@ -6,7 +6,7 @@ import { build } from "vite";
 const dir = resolve(import.meta.dir, "..");
 const out = resolve(dir, "dist");
 
-const NOTICE = "/*! Twopin, MIT licence. Credits: https://chatbot.vishkx.com/licences.txt */\n";
+const NOTICE = "/*! Twopin, MIT licence. Credits: https://twopin.vishkx.com/licences.txt */\n";
 
 /** Each file stands alone: none of them imports another */
 async function one(entry: string, file: string, format: "es" | "iife", version = "") {

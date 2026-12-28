@@ -1,22 +1,15 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
+import { COLOURS, SITES, WASHES } from "./sites";
 
 const SCRIPT = "https://twopin.vishkx.com/v1.js";
-const COLOURS = {
-  Forest: "#1f5144",
-  Graphite: "#1d1d1f",
-  Midnight: "#27408b",
-  Plum: "#6d2e5b",
-  Copper: "#a5522f",
-};
-
 const all = <T extends Element>(selector: string) =>
   Array.from(document.querySelectorAll<T>(selector));
 const one = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 
 const fields = all<HTMLInputElement | HTMLSelectElement>("[data-k]");
 const shop = one<HTMLIFrameElement>("#shop");
-let accent = COLOURS.Forest;
+let accent = SITES.bikes.accent;
 
 /** The settings in the tag, in the order they are shown */
 function values(): Record<string, string> {
@@ -36,21 +29,59 @@ function show() {
 
 for (const field of fields) field.addEventListener("input", show);
 
+function paint(colour: string) {
+  accent = colour;
+  document.documentElement.style.setProperty("--wash", WASHES[colour]);
+  for (const b of all<HTMLElement>(".sw button")) b.setAttribute("aria-pressed", String(b.dataset.c === colour));
+}
+
 for (const [name, colour] of Object.entries(COLOURS)) {
   const button = document.createElement("button");
   button.type = "button";
   button.style.setProperty("--c", colour);
   button.setAttribute("aria-label", name);
-  button.setAttribute("aria-pressed", String(colour === accent));
+  button.dataset.c = colour;
   button.addEventListener("click", () => {
-    accent = colour;
-    all(".sw button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    paint(colour);
     show();
   });
   one(".sw").append(button);
 }
 
-// The sample shop says when its chat can take settings
+paint(accent);
+
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const picks = Object.entries(SITES).map(([id, site]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = site.label;
+  button.setAttribute("aria-pressed", String(id === "bikes"));
+  button.addEventListener("click", () => {
+    for (const other of picks) other.setAttribute("aria-pressed", String(other === button));
+    paint(site.accent);
+    for (const field of fields) {
+      if (field.dataset.k === "title") field.value = site.name;
+      if (field.dataset.k === "greeting") field.value = site.greeting;
+    }
+    document.documentElement.style.setProperty("--accent", accent);
+    // Unplugs from one site and into the next
+    if (!still.matches) one(".tag").animate({ translate: ["0", "var(--out)", "var(--out)", "0"], offset: [0, 0.25, 0.6, 1] }, { duration: 900, easing: "ease-in-out" });
+    shop.classList.add("away");
+    // Not a new step for the back button
+    shop.contentWindow!.location.replace(`/shop.html?site=${id}`);
+  });
+  one(".pick").append(button);
+  return button;
+});
+shop.addEventListener("load", () => shop.classList.remove("away"));
+
+one("#tune").addEventListener("click", () => {
+  const more = one<HTMLElement>("#more");
+  more.hidden = !more.hidden;
+  one("#tune").setAttribute("aria-expanded", String(!more.hidden));
+});
+
+// The sample site says when its chat can take settings
 addEventListener("message", (event) => {
   if (event.source === shop.contentWindow && event.data === "chat-ready") show();
 });
@@ -68,16 +99,22 @@ function snippet(): string {
 let timer = 0;
 one("#copy").addEventListener("click", async () => {
   const said = one("#said");
-  const before = "Paste it before </body>";
-  try {
+    try {
     await navigator.clipboard.writeText(snippet());
     said.textContent = "Copied. Paste it before </body>";
   } catch {
     said.textContent = "Your browser blocked copying. Try again.";
   }
   clearTimeout(timer);
-  timer = window.setTimeout(() => (said.textContent = before), 4000);
+  timer = window.setTimeout(() => (said.textContent = ""), 4000);
 });
+
+// Just enough colour to read the examples by
+for (const code of all<HTMLElement>("pre code")) {
+  code.innerHTML = escape(code.textContent!)
+    .replace(/&quot;.*?&quot;/g, "<i>$&</i>")
+    .replace(/\b(import|from|const|new|async|await|for|of|in|def|return|if|or|yield)\b(?![^<]*<\/i>)/g, "<b>$1</b>");
+}
 
 const tabs = all<HTMLButtonElement>("[role=tab]");
 function pick(tab: HTMLButtonElement) {

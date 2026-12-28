@@ -14,6 +14,10 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.1",
-    "@fontsource-variable/geist-mono": "^6.0.1"
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource/big-shoulders-display": "^6.0.1",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/italiana": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.1"
   }
 }

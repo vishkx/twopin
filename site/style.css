@@ -63,7 +63,7 @@ h1{font-size:clamp(40px,4.500vw,64px);line-height:1;letter-spacing:-.04em;font-w
 .go span{color:var(--dim);font-size:15px}
 .win{grid-area:win;position:sticky;top:24px;z-index:1;background:var(--accent);border-radius:20px;box-shadow:var(--lift);overflow:hidden;isolation:isolate}
 .win iframe{display:block;width:100%;height:clamp(500px,100vh - 132px,720px);border:0;transition:opacity .25s}
-.win .away{opacity:0;transition:none}
+.win .away{opacity:0}
 @media (prefers-reduced-motion:no-preference){.tag{animation:plug .8s .3s cubic-bezier(.3,1.2,.5,1) backwards}@keyframes plug{from{transform:translateX(-44px)}}}
 section.b{padding-block:120px 0}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 0 20px;text-wrap:balance}

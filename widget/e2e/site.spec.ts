@@ -22,13 +22,31 @@ test("shows the GitHub stars once there are some", async ({ page }) => {
   await expect(page.locator("#stars")).toBeHidden();
 });
 
-test("the logo starts the page again from the top", async ({ page }) => {
+test("the logo goes back to the start without loading the page again", async ({ page }) => {
   await page.goto("/#settings");
+  await page.evaluate(() => ((window as any).same = true));
+  const shop = page.frameLocator("#shop");
+  const logo = page.getByRole("link", { name: "Twopin", exact: true });
+  await page.getByRole("button", { name: "Change the look" }).click();
+  await page.getByLabel("Theme").selectOption("dark");
   await page.getByRole("button", { name: "Bike shop" }).click();
-  await page.getByRole("link", { name: "Twopin", exact: true }).click();
+  await expect(shop.locator("h1")).toHaveText("Fixed while you wait");
+
+  await logo.click();
   await expect(page).toHaveURL("/");
   await expect(page.getByRole("button", { name: "Hotel" })).toHaveAttribute("aria-pressed", "true");
-  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.getByLabel("Theme")).toHaveValue("auto");
+  await expect(shop.locator("b").first()).toHaveText("Casa Maré");
+  await expect(page.locator("#shop")).toHaveCSS("opacity", "1");
+
+  // With nothing to put back, the sample site is left alone
+  await shop.locator("body").evaluate(() => ((window as any).same = true));
+  await page.evaluate(() => scrollTo({ top: 900, behavior: "instant" }));
+  await logo.evaluate((link: HTMLElement) => link.click());
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.waitForTimeout(500);
+  expect(await shop.locator("body").evaluate(() => (window as any).same)).toBe(true);
+  expect(await page.evaluate(() => (window as any).same)).toBe(true);
 });
 
 test("the demo plays a conversation on each sample site", async ({ page }) => {

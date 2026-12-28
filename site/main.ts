@@ -50,7 +50,9 @@ for (const [name, colour] of Object.entries(COLOURS)) {
 }
 
 paint(accent);
+const start = values();
 
+let swap = 0;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const picks = Object.entries(SITES).map(([id, site]) => {
   const button = document.createElement("button");
@@ -68,13 +70,26 @@ const picks = Object.entries(SITES).map(([id, site]) => {
     // Unplugs from one site and into the next
     if (!still.matches) one(".tag").animate({ translate: ["0", "var(--out)", "var(--out)", "0"], offset: [0, 0.25, 0.6, 1] }, { duration: 900, easing: "ease-in-out" });
     shop.classList.add("away");
-    // Not a new step for the back button
-    shop.contentWindow!.location.replace(`/shop.html?site=${id}`);
+    // Once the old site has faded out. Not a new step for the back button.
+    clearTimeout(swap);
+    swap = window.setTimeout(() => shop.contentWindow!.location.replace(`/shop.html?site=${id}`), 250);
   });
   one(".pick").append(button);
   return button;
 });
 shop.addEventListener("load", () => shop.classList.remove("away"));
+
+// Starts again without loading the page, which would flash. Opening it in a new tab still works.
+one(".home").addEventListener("click", (event) => {
+  const { button, ctrlKey, metaKey, shiftKey, altKey } = event as MouseEvent;
+  if (button || ctrlKey || metaKey || shiftKey || altKey) return;
+  event.preventDefault();
+  if (location.hash) history.pushState(null, "", "/");
+  scrollTo({ top: 0 });
+  if (JSON.stringify(values()) === JSON.stringify(start)) return;
+  for (const field of fields) field.value = start[field.dataset.k!];
+  picks[0].click();
+});
 
 one("#tune").addEventListener("click", () => {
   const more = one<HTMLElement>("#more");

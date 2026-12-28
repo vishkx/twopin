@@ -31,20 +31,6 @@ export const WASHES: Record<string, string> = {
 
 /** The first one is shown first: index.html and style.css start with its settings */
 export const SITES: Record<string, Site> = {
-  hotel: {
-    label: "Hotel",
-    name: "Casa Maré",
-    accent: COLOURS.Midnight,
-    greeting: "Good evening. How can we help?",
-    title: "Rooms above the sea",
-    text: "Eleven rooms, one long table and the tide.",
-    links: ["Rooms", "Dinner"],
-    questions: ["Can I check in late?", "Is breakfast included?"],
-    answers: [
-      [/late|check/i, "Of course. Reception closes at 22:00, and after that:\n\n1. Use the **blue side door**\n2. Type the code from your email\n3. Your key is on the hall table\n\nWe'll leave a light on."],
-      [/breakfast|eat|food/i, "It is, from **7:30 to 11:00** on the terrace. Tell us the night before if you'd like it earlier."],
-    ],
-  },
   bikes: {
     label: "Bike shop",
     name: "Halden Cycles",
@@ -57,6 +43,20 @@ export const SITES: Record<string, Site> = {
     answers: [
       [/cost|price|much/i, "Here are the usual ones:\n\n| Repair | Price |\n|---|---|\n| Flat tyre | €15 |\n| Brake pads | €25 |\n| Full service | €80 |"],
       [/long|time|when/i, "A **flat** takes about 20 minutes. A **full service** takes a day:\n\n1. Drop it off before 10:00\n2. We check brakes, gears and wheels\n3. Pick it up after 17:00"],
+    ],
+  },
+  hotel: {
+    label: "Hotel",
+    name: "Casa Maré",
+    accent: COLOURS.Midnight,
+    greeting: "Good evening. How can we help?",
+    title: "Rooms above the sea",
+    text: "Eleven rooms, one long table and the tide.",
+    links: ["Rooms", "Dinner"],
+    questions: ["Can I check in late?", "Is breakfast included?"],
+    answers: [
+      [/late|check/i, "Of course. Reception closes at 22:00, and after that:\n\n1. Use the **blue side door**\n2. Type the code from your email\n3. Your key is on the hall table\n\nWe'll leave a light on."],
+      [/breakfast|eat|food/i, "It is, from **7:30 to 11:00** on the terrace. Tell us the night before if you'd like it earlier."],
     ],
   },
   records: {

@@ -18,6 +18,10 @@ export interface Saved {
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const MOST = 100;
 
+/** Anything on the page can write to storage, and a damaged message would keep the chat from opening */
+const whole = (m: Message) =>
+  typeof m.text === "string" && (m.files ?? []).every((f) => typeof f.url === "string");
+
 /** Storage can be full, blocked or missing. The chat then simply isn't kept. */
 export function openStorage(settings: Settings, now = Date.now) {
   const kind = settings.storage;
@@ -41,12 +45,13 @@ export function openStorage(settings: Settings, now = Date.now) {
       try {
         const saved = JSON.parse(area()?.getItem(key) ?? "null");
         if (!saved) return undefined;
-        if (saved.v !== 1 || !Array.isArray(saved.messages) || now() - saved.at > WEEK) {
+        if (saved.v !== 1 || now() - saved.at > WEEK || !saved.messages.every(whole)) {
           area()?.removeItem(key);
           return undefined;
         }
         return saved;
       } catch {
+        // Blocked or damaged
         return undefined;
       }
     },

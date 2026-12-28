@@ -144,3 +144,20 @@ test("stop and send again while history loads keeps the history", async () => {
   expect(texts(chat)).toEqual(["past", "hi", "again", "a", "b"]);
   expect(asked).toEqual([["mine", "again"]]);
 });
+
+test("history that arrives after the chat was removed changes nothing", async () => {
+  const { start } = setup({
+    sessionId: "mine",
+    history: async () => {
+      await tick(20);
+      return [{ id: "x", role: "user", text: "late" }];
+    },
+  });
+  const before = start();
+  before.cancel();
+  const next = start({ history: () => Promise.reject(new Error("down")) });
+  next.send("new");
+  await tick(80);
+  expect(texts(before)).toEqual([]);
+  expect(texts(start({ history: () => Promise.reject(new Error("down")) }))).toEqual(["new", "a", "b"]);
+});

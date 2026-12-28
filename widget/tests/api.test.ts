@@ -122,3 +122,31 @@ test("empty and very late replies are errors", async () => {
     "The reply is taking too long.",
   );
 });
+
+test("an event that arrives damaged or cut off is an error, other notes are skipped", async () => {
+  const got: string[] = [];
+  const read = async (body: string) => {
+    got.length = 0;
+    for await (const part of readReply(reply(body, SSE))) if (part) got.push(part);
+  };
+  await read('data: ping\n\ndata: {"delta":"a"}\n\n');
+  expect(got).toEqual(["a"]);
+  expect(await failure(read('data: {"delta":"a"}\n\ndata: {"delta":"b'))).toBeInstanceOf(Error);
+  expect(got).toEqual(["a"]);
+});
+
+test("stop closes a Response from a handler", async () => {
+  let closed = false;
+  const stream = new ReadableStream<Uint8Array>({
+    start: (c) => c.enqueue(enc.encode("a")),
+    cancel: () => void (closed = true),
+  });
+  const settings = resolveSettings([{ endpoint: "/chat", handler: async () => new Response(stream) }], () => {});
+  const control = new AbortController();
+  const work = (async () => {
+    for await (const part of ask(settings, [], "s", control.signal)) if (part) setTimeout(() => control.abort(), 10);
+  })();
+  expect((await failure(work))?.name).toBe("AbortError");
+  await new Promise((r) => setTimeout(r, 20));
+  expect(closed).toBe(true);
+});

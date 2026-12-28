@@ -57,6 +57,7 @@ export class Chat {
   private control?: AbortController;
   private timer?: ReturnType<typeof setTimeout>;
   private savedAt = 0;
+  private loading?: AbortController;
   /** Settles once the server's history is in, or can't be had */
   private past?: Promise<void>;
 
@@ -157,11 +158,12 @@ export class Chat {
     this.set({ status: "idle", notice: this.interrupted(this.state.messages) });
   }
 
-  /** Ends any reply without touching what is saved */
+  /** Ends any reply or history without touching what is saved */
   cancel() {
     const control = this.control;
     this.control = undefined;
     control?.abort();
+    this.loading?.abort();
   }
 
   private newSession() {
@@ -173,7 +175,7 @@ export class Chat {
     if (!this.old) return;
     const { sessionId } = this;
     const ours = this.state.messages.length;
-    const control = new AbortController();
+    const control = (this.loading = new AbortController());
     const timer = setTimeout(() => control.abort(), HISTORY_MS);
     const done: Promise<void> = this.old
       .history(sessionId, control.signal)

@@ -43,7 +43,7 @@ export async function* ask(
       typeof result === "string"
         ? [result]
         : result instanceof Response
-          ? readReply(result)
+          ? readReply(result, control.signal)
           : result;
     let some = false;
     for await (const part of untilAbort(parts, control.signal)) {
@@ -106,7 +106,10 @@ export async function readHeaders(settings: Settings): Promise<Record<string, st
 }
 
 /** Reads a reply by its content type: JSON, an event stream or plain text. */
-export async function* readReply(response: Response): AsyncGenerator<string> {
+export async function* readReply(
+  response: Response,
+  signal?: AbortSignal,
+): AsyncGenerator<string> {
   const type = (response.headers.get("content-type") ?? "").toLowerCase();
   if (!response.ok) {
     let shown: string | undefined;
@@ -126,15 +129,17 @@ export async function* readReply(response: Response): AsyncGenerator<string> {
     return;
   }
   if (!type.includes("text/event-stream")) {
-    yield* decode(response);
+    yield* decode(response, signal);
     return;
   }
-  for await (const data of events(response)) {
+  for await (const data of events(response, signal)) {
     if (data === "[DONE]") return;
     let chunk: unknown;
     try {
       chunk = JSON.parse(data);
-    } catch {
+    } catch (error) {
+      // Part of the reply is missing. Anything else is a note that isn't for us.
+      if (data.startsWith("{")) throw error;
       continue;
     }
     if ((chunk as { error?: unknown } | null)?.error) {
@@ -163,10 +168,14 @@ function safeError(data: any): string | undefined {
   return undefined;
 }
 
-async function* decode(response: Response): AsyncGenerator<string> {
+async function* decode(response: Response, signal?: AbortSignal): AsyncGenerator<string> {
   if (!response.body) return;
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
+  // Not awaited: some browsers never settle this on a broken connection
+  const close = () => void reader.cancel().catch(() => {});
+  // A handler's own Response doesn't know about our signal
+  signal?.addEventListener("abort", close);
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -175,13 +184,13 @@ async function* decode(response: Response): AsyncGenerator<string> {
       if (done) return;
     }
   } finally {
-    // Not awaited: some browsers never settle this on a broken connection
-    reader.cancel().catch(() => {});
+    signal?.removeEventListener("abort", close);
+    close();
   }
 }
 
 /** The data of each server-sent event */
-async function* events(response: Response): AsyncGenerator<string> {
+async function* events(response: Response, signal?: AbortSignal): AsyncGenerator<string> {
   let rest = "";
   let data: string[] = [];
   function* take(lines: string[]) {
@@ -194,7 +203,7 @@ async function* events(response: Response): AsyncGenerator<string> {
       }
     }
   }
-  for await (const text of decode(response)) {
+  for await (const text of decode(response, signal)) {
     rest += text;
     // A trailing \r may be half of a \r\n
     const held = rest.endsWith("\r") ? "\r" : "";

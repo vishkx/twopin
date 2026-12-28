@@ -9,7 +9,8 @@ const one = <T extends Element>(selector: string) => document.querySelector<T>(s
 
 const fields = all<HTMLInputElement | HTMLSelectElement>("[data-k]");
 const shop = one<HTMLIFrameElement>("#shop");
-let accent = SITES.bikes.accent;
+const first = Object.keys(SITES)[0];
+let accent = SITES[first].accent;
 
 /** The settings in the tag, in the order they are shown */
 function values(): Record<string, string> {
@@ -55,7 +56,7 @@ const picks = Object.entries(SITES).map(([id, site]) => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = site.label;
-  button.setAttribute("aria-pressed", String(id === "bikes"));
+  button.setAttribute("aria-pressed", String(id === first));
   button.addEventListener("click", () => {
     for (const other of picks) other.setAttribute("aria-pressed", String(other === button));
     paint(site.accent);

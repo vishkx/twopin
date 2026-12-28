@@ -13,7 +13,7 @@ interface Demo {
 const page = window as unknown as { ChatbotConfig: object; ChatbotWidget: Demo };
 
 const asked = new URLSearchParams(location.search).get("site") ?? "";
-const id = Object.keys(SITES).includes(asked) ? asked : "bikes";
+const id = Object.keys(SITES).includes(asked) ? asked : Object.keys(SITES)[0];
 const site = SITES[id];
 const put = (selector: string, text: string) => (document.querySelector(selector)!.textContent = text);
 document.body.dataset.site = id;

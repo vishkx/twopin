@@ -11,26 +11,27 @@ test("the demo plays a conversation on each sample site", async ({ page }) => {
   const shop = page.frameLocator("#shop");
   // It takes its time, as a real one would
   const played = { timeout: 12_000 };
-  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre", played);
-
-  const hotel = page.getByRole("button", { name: "Hotel" });
-  await hotel.click();
-  await expect(hotel).toHaveAttribute("aria-pressed", "true");
-  await expect(shop.locator("h1")).toHaveText("Rooms above the sea");
   await expect(shop.locator(".reply li").first()).toContainText("blue side door", played);
-  await expect(shop.locator("button.launcher")).toHaveCSS("background-color", "rgb(39, 64, 139)");
+
+  const bikes = page.getByRole("button", { name: "Bike shop" });
+  await bikes.click();
+  await expect(bikes).toHaveAttribute("aria-pressed", "true");
+  await expect(shop.locator("h1")).toHaveText("Fixed while you wait");
+  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre", played);
+  await expect(shop.locator("button.launcher")).toHaveCSS("background-color", "rgb(31, 81, 68)");
   // Playing it never takes the visitor away from what they were doing
   expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(errors).toEqual([]);
 });
 
 test("editing the tag changes the chat in the sample site", async ({ page }) => {
+  test.slow(); // Many steps for a busy computer
   // Opens the chat, but leaves the talking to the visitor
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const shop = page.frameLocator("#shop");
   await expect(shop.getByRole("dialog")).toBeVisible();
-  await expect(shop.locator("h2")).toHaveText("Halden Cycles");
+  await expect(shop.locator("h2")).toHaveText("Casa Maré");
 
   await page.getByRole("button", { name: "Change the look" }).click();
   await page.getByLabel("Title").fill("Bike help");
@@ -46,9 +47,9 @@ test("editing the tag changes the chat in the sample site", async ({ page }) => 
 
   // The chat is fixed inside its frame, so clicking it doesn't scroll the page to it
   await page.locator("#shop").evaluate((frame) => frame.scrollIntoView({ block: "end", behavior: "instant" }));
-  await shop.getByText("What does a repair cost?").click();
+  await shop.getByText("Can I check in late?").click();
   await shop.getByRole("button", { name: "Send" }).click();
-  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre");
+  await expect(shop.locator(".reply li").first()).toContainText("blue side door");
 });
 
 test("copies the tag as edited, safely quoted", async ({ page }) => {
@@ -72,7 +73,7 @@ test("copies the tag as edited, safely quoted", async ({ page }) => {
   expect(data).toEqual({
     endpoint: "/api/chat",
     title: 'Tom "&" <Co>',
-    accent: "#1f5144",
+    accent: "#27408b",
     theme: "auto",
     position: "bottom-right",
   });

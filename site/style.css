@@ -1,6 +1,6 @@
 /* The colour comes from the chat's accent: the first screen, the examples and the code sit on it.
    Text sizes: 14 code, 15 small, 17 body, 20 lead, then the two headings. Weights: 400, 500, 600. */
-:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--dim:#66666c;--soft:#f5f5f7;--card:#fff;--line:#e3e3e6;--btn:#1d1d1f;--on-btn:#fff;--accent:#1f5144;--ground:var(--accent);--wash:#cfe0c8;
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--dim:#66666c;--soft:#f5f5f7;--card:#fff;--line:#e3e3e6;--btn:#1d1d1f;--on-btn:#fff;--accent:#27408b;--ground:var(--accent);--wash:#f3bba6;
  --lift:0 1px 2px rgb(0 0 0/.08),0 24px 60px -16px rgb(0 0 0/.45);
  background:var(--bg);color:var(--ink);font:400 17px/1.55 "Geist Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 @supports(color:color-mix(in srgb,red,blue)){:root{--ground:color-mix(in srgb,var(--accent) 82%,#000)}}

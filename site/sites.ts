@@ -29,7 +29,22 @@ export const WASHES: Record<string, string> = {
   [COLOURS.Copper]: "#f2cdb4",
 };
 
+/** The first one is shown first: index.html and style.css start with its settings */
 export const SITES: Record<string, Site> = {
+  hotel: {
+    label: "Hotel",
+    name: "Casa Maré",
+    accent: COLOURS.Midnight,
+    greeting: "Good evening. How can we help?",
+    title: "Rooms above the sea",
+    text: "Eleven rooms, one long table and the tide.",
+    links: ["Rooms", "Dinner"],
+    questions: ["Can I check in late?", "Is breakfast included?"],
+    answers: [
+      [/late|check/i, "Of course. Reception closes at 22:00, and after that:\n\n1. Use the **blue side door**\n2. Type the code from your email\n3. Your key is on the hall table\n\nWe'll leave a light on."],
+      [/breakfast|eat|food/i, "It is, from **7:30 to 11:00** on the terrace. Tell us the night before if you'd like it earlier."],
+    ],
+  },
   bikes: {
     label: "Bike shop",
     name: "Halden Cycles",
@@ -56,20 +71,6 @@ export const SITES: Record<string, Site> = {
     answers: [
       [/buy|sell/i, "Yes, every day until 18:00. We look for:\n\n- **Soul and funk** from before 1980\n- **Jazz** on the original label\n- **Punk** singles in any state\n\nBring up to 50 and we'll price them while you browse."],
       [/listen|play|hear/i, "Please do. There are **three decks** by the window, and you can keep one for half an hour."],
-    ],
-  },
-  hotel: {
-    label: "Hotel",
-    name: "Casa Maré",
-    accent: COLOURS.Midnight,
-    greeting: "Good evening. How can we help?",
-    title: "Rooms above the sea",
-    text: "Eleven rooms, one long table and the tide.",
-    links: ["Rooms", "Dinner"],
-    questions: ["Can I check in late?", "Is breakfast included?"],
-    answers: [
-      [/late|check/i, "Of course. Reception closes at 22:00, and after that:\n\n1. Use the **blue side door**\n2. Type the code from your email\n3. Your key is on the hall table\n\nWe'll leave a light on."],
-      [/breakfast|eat|food/i, "It is, from **7:30 to 11:00** on the terrace. Tell us the night before if you'd like it earlier."],
     ],
   },
   pottery: {

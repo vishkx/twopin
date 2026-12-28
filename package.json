@@ -4,12 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "workspaces": [
-    "widget"
+    "widget",
+    "site"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build:sdk && npm run copy:sdk && npm run build:widget",
+    "build": "npm run build:site && npm run build:sdk && npm run copy:sdk && npm run build:widget",
     "build:sdk": "vite build --config vite.sdk.config.ts",
+    "build:site": "cd site && bun run build && node -e \"const f=require('fs');f.rmSync('../dist',{recursive:true,force:true});f.cpSync('dist','../dist',{recursive:true});f.cpSync('../public','../dist',{recursive:true})\"",
     "build:widget": "cd widget && bun run build && node -e \"require('fs').cpSync('dist','../dist',{recursive:true})\"",
     "copy:sdk": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('dist/sdk',{recursive:true});fs.readdirSync('dist-sdk').forEach(f=>fs.copyFileSync(path.join('dist-sdk',f),path.join('dist/sdk',f)));\"",
     "lint": "eslint .",

@@ -116,7 +116,7 @@ svg {
   background: var(--soft);
 }
 
-header {
+.header {
   display: flex;
   align-items: center;
   gap: 10px;

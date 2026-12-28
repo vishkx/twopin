@@ -215,3 +215,16 @@ Bun.serve({
     });
   },
 });
+
+// The demo site as it is hosted: the site and the widget side by side
+Bun.serve({
+  port: 4813,
+  async fetch(request) {
+    const { pathname } = new URL(request.url);
+    for (const folder of ["../../site/dist", "../dist"]) {
+      const file = Bun.file(new URL(folder + (pathname === "/" ? "/index.html" : pathname), import.meta.url));
+      if (await file.exists()) return new Response(file);
+    }
+    return new Response("Not found", { status: 404 });
+  },
+});

@@ -18,8 +18,9 @@ jobs:
         with:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
-      - run: bunx eslint widget --max-warnings 0
+      - run: bunx eslint widget site --max-warnings 0
       - run: bun run --cwd widget typecheck
+      - run: bun run --cwd site typecheck
       - run: bun run --cwd widget test
       - run: bun run test
       - run: bun run --cwd widget build
@@ -43,6 +44,7 @@ jobs:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: bun run --cwd widget build
+      - run: bun run --cwd site build
       - run: bunx playwright install --with-deps ${{ matrix.browser }}
         working-directory: widget
       - run: bunx playwright test --project=${{ matrix.project }}

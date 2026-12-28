@@ -69,7 +69,7 @@ export function App({
         if (e.key === "Tab" && full) keepInside(e, panel.current!);
       }}
     >
-      <header>
+      <div class="header">
         <Mark size={22} />
         <h2 dir="auto">{settings.title}</h2>
         {chat.old?.toggleTheme && (
@@ -99,7 +99,7 @@ export function App({
             <Icon name="close" />
           </button>
         )}
-      </header>
+      </div>
       <Log key={state.loads} {...{ chat, state, settings, render, open, input }} />
       <Composer {...{ chat, state, settings, input, open }} />
       <p class="note">AI replies can be wrong.</p>

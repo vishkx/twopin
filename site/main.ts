@@ -115,14 +115,19 @@ function snippet(): string {
 let timer = 0;
 one("#copy").addEventListener("click", async () => {
   const said = one("#said");
+  one("#copy").classList.remove("done");
     try {
     await navigator.clipboard.writeText(snippet());
+    one("#copy").classList.add("done");
     said.textContent = "Copied. Paste it before </body>";
   } catch {
     said.textContent = "Your browser blocked copying. Try again.";
   }
   clearTimeout(timer);
-  timer = window.setTimeout(() => (said.textContent = ""), 4000);
+  timer = window.setTimeout(() => {
+    one("#copy").classList.remove("done");
+    said.textContent = "";
+  }, 4000);
 });
 
 // Just enough colour to read the examples by

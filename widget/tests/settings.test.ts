@@ -16,6 +16,7 @@ test("only an endpoint is needed", () => {
     size: "md",
     storage: "tab",
     voice: true,
+    font: "",
   });
   expect(problems).toEqual([]);
 });

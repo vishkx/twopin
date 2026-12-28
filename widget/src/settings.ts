@@ -6,6 +6,7 @@ const DEFAULTS: Settings = {
   greeting: "Hi. How can I help?",
   suggestions: [],
   accent: "",
+  font: "",
   theme: "auto",
   position: "bottom-right",
   size: "md",

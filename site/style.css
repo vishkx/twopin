@@ -58,8 +58,9 @@ h1{font-size:clamp(40px,4.500vw,64px);line-height:1;letter-spacing:-.04em;font-w
 .sw button::after{content:"";position:absolute;inset:-6px}
 .sw button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
 .go{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.btn{border:0;background:#1d1d1f;color:#fff;border-radius:999px;padding:0 20px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:#1d1d1f;color:#fff;border-radius:999px;padding:0 20px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
 .quiet{background:var(--soft);color:var(--ink)}.quiet:hover{background:var(--line)}
+.btn .ok,.btn.done svg{display:none}.btn.done .ok{display:block}
 .go span{color:var(--dim);font-size:15px}
 .win{grid-area:win;position:sticky;top:24px;z-index:1;background:var(--accent);border-radius:20px;box-shadow:var(--lift);overflow:hidden;isolation:isolate}
 .win iframe{display:block;width:100%;height:clamp(500px,100vh - 132px,720px);border:0;transition:opacity .25s}
@@ -85,15 +86,15 @@ figure{margin:0}figcaption{color:var(--dim);margin-top:18px;max-width:27em}figca
 .q{align-self:flex-end;background:var(--accent);color:#fff;border-radius:18px;padding:8px 14px;width:fit-content;margin-left:auto}
 .reply .a{background:var(--card);border-radius:18px;padding:16px 18px}
 .pic table{margin:0;font-size:14px}.pic th{text-align:left;font-weight:500;color:var(--dim);padding:0 0 8px}.pic td{padding:8px 0}.pic td:last-child{color:var(--ink)}
-.file{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:10px 16px 10px 10px;align-self:flex-start}.file i{font-style:normal;font-size:12px;font-weight:600;background:var(--accent);color:#fff;border-radius:8px;width:40px;height:40px;display:grid;place-items:center}
+.file{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:10px 16px 10px 10px;align-self:flex-start}.file i{font-style:normal;background:var(--accent);color:#fff;border-radius:8px;width:40px;height:40px;display:grid;place-items:center}
 .box{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:10px 10px 10px 20px;height:64px}
 .wave{flex:1;height:32px;background:var(--ink);opacity:.8;-webkit-mask:var(--w) 0/84px 32px repeat-x;mask:var(--w) 0/84px 32px repeat-x;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='32' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M2 13v6M9 8v16M16 3v26M23 10v12M30 13v6M37 6v20M44 11v10M51 2v28M58 8v16M65 13v6M72 9v14M79 14v4'/%3E%3C/svg%3E")}
-.mic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}.mic svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.mic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}.mic{color:#fff}
 .hand{justify-content:flex-start;align-items:center;padding:32px 24px 0}
 .phone{width:230px;height:420px;flex:none;background:var(--card);border:7px solid #1d1d1f;border-radius:36px;padding:18px 14px;display:grid;align-content:start;gap:14px;font-size:14px}
 .bar{display:flex;align-items:center;gap:8px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:12px}
 dl{margin:56px 0 0;display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:36px 20px}
-dt{font-weight:600;letter-spacing:-.01em}dd{margin:6px 0 0;color:var(--dim);max-width:30em}
+dt{font-weight:600;letter-spacing:-.01em}dt svg{display:block;margin-bottom:12px}dd{margin:6px 0 0;color:var(--dim);max-width:30em}
 table{width:100%;border-collapse:collapse;margin-top:28px}
 .scroll{overflow-x:auto}
 td{border-top:1px solid var(--line);padding:14px 24px 14px 0;vertical-align:top}td:first-child{white-space:nowrap}td:last-child{color:var(--dim)}

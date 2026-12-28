@@ -75,21 +75,18 @@ h2 {
 svg {
   display: block;
   flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }
 .mark {
+  fill: none;
+  stroke: currentColor;
   stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .mark rect {
   fill: currentColor;
   stroke: none;
-}
-.icon-stop path {
-  fill: currentColor;
 }
 .sr {
   position: absolute;
@@ -233,8 +230,14 @@ h2 {
 .busy {
   margin: 2px 0 20px;
 }
-.busy rect {
-  fill: var(--accent);
+/* The accent, made light or dark enough to see on the chat */
+@supports (color: oklch(from red l c h)) {
+  .busy rect {
+    fill: oklch(from var(--accent) min(l, 0.55) c h);
+  }
+  .dark .busy rect {
+    fill: oklch(from var(--accent) max(l, 0.75) c h);
+  }
 }
 
 .text {

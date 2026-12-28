@@ -82,6 +82,10 @@ test("editing the tag changes the chat in the sample site", async ({ page }) => 
   await page.getByRole("button", { name: "Change the look" }).click();
   await page.getByLabel("Title").fill("Bike help");
   await expect(shop.locator("h2")).toHaveText("Bike help");
+  // The chat matches the site around it
+  await expect(shop.locator("h2")).toHaveCSS("font-family", /^"?Geist Variable/);
+  await page.getByLabel("Font").selectOption("system-ui");
+  await expect(shop.locator("h2")).toHaveCSS("font-family", "system-ui");
   await page.getByLabel("Theme").selectOption("dark");
   await expect(shop.locator(".chat.dark")).toHaveCount(1);
   await page.getByLabel("Position").selectOption("bottom-left");
@@ -120,6 +124,7 @@ test("copies the tag as edited, safely quoted", async ({ page }) => {
     endpoint: "/api/chat",
     title: 'Tom "&" <Co>',
     accent: "#27408b",
+    font: "inherit",
     theme: "auto",
     position: "bottom-right",
   });

@@ -19,11 +19,31 @@ const used = {
   Italiana: "site/node_modules/@fontsource/italiana/LICENSE",
   "Young Serif": "site/node_modules/@fontsource/young-serif/LICENSE",
 };
-const lucide = `Some icons come from Lucide (https://lucide.dev), ISC licence.
-Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors.
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.`;
+const phosphor = `The icons come from Phosphor (https://phosphoricons.com).
+
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
 const texts = Object.entries(used).map(
   ([name, file]) => `${name}\n\n${readFileSync(resolve(root, file), "utf8").trim()}`,
 );
 const own = `Twopin\n\n${readFileSync(resolve(root, "LICENSE"), "utf8").trim()}\n\nIt includes the work below. Thank you to everyone who made it.`;
-writeFileSync(resolve(out, "licences.txt"), [own, ...texts, lucide].join("\n\n----\n\n") + "\n");
+writeFileSync(resolve(out, "licences.txt"), [own, ...texts, phosphor].join("\n\n----\n\n") + "\n");

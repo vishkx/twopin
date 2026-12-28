@@ -27,6 +27,8 @@ export interface Settings {
   suggestions: string[];
   /** Empty means the neutral default */
   accent: string;
+  /** Empty means the device's own */
+  font: string;
   theme: "auto" | "light" | "dark";
   position: "bottom-right" | "bottom-left";
   size: "sm" | "md" | "lg" | "xl" | "full";

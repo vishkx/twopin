@@ -15,7 +15,7 @@ function Code({ text, lang }: { text: string; lang: string }) {
       <div class="code-head">
         <span>{lang || "code"}</span>
         <button type="button" class="tool" aria-label="Copy code" onClick={copy}>
-          <Icon name={copied ? "done" : "copy"} size={15} />
+          <Icon name={copied ? "done" : "copy"} size={16} />
         </button>
       </div>
       <pre tabIndex={0} dir="ltr">
@@ -60,7 +60,7 @@ export function Question({ message }: { message: Message }) {
         const url = safeUrl(file.url);
         return (
           <a class="file" href={url} target="_blank" rel="noopener noreferrer nofollow">
-            <Icon name="file" size={15} />
+            <Icon name="file" size={16} />
             <span>{file.name}</span>
           </a>
         );
@@ -98,11 +98,11 @@ export function Reply({
       {!replying && (
         <div class="tools">
           <button type="button" class="tool" aria-label="Copy reply" onClick={copy}>
-            <Icon name={copied ? "done" : "copy"} size={16} />
+            <Icon name={copied ? "done" : "copy"} size={18} />
           </button>
           {last && (
             <button type="button" class="tool" aria-label="Try again" onClick={() => chat.retry()}>
-              <Icon name="retry" size={16} />
+              <Icon name="retry" size={18} />
             </button>
           )}
         </div>

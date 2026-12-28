@@ -57,6 +57,7 @@ Set these on the script tag as `data-...`, or without `data-` and in camelCase i
 | `data-greeting` | `Hi. How can I help?` | Shown before the first message |
 | `data-suggestions` | | Up to four first questions, separated by `\|` |
 | `data-accent` | black or white | Any CSS colour. Text on it turns dark or light by itself. |
+| `data-font` | the device's own | Any CSS font, or `inherit` to match your site |
 | `data-theme` | `auto` | `auto`, `light` or `dark` |
 | `data-position` | `bottom-right` | `bottom-right` or `bottom-left` |
 | `data-size` | `md` | `sm`, `md`, `lg`, `xl` or `full` |
@@ -143,7 +144,7 @@ Made by [Vishal](https://vishkx.com). [MIT licence](LICENSE): use it, change it 
 It includes:
 
 - [Preact](https://preactjs.com) and [marked](https://marked.js.org), MIT
-- Icons from [Lucide](https://lucide.dev), ISC
+- Icons from [Phosphor](https://phosphoricons.com), MIT
 - [Geist](https://vercel.com/font), on the demo site only, SIL Open Font License
 
 Their full texts are in [licences.txt](https://twopin.vishkx.com/licences.txt), and the built files point to it.

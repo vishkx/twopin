@@ -216,3 +216,26 @@ test("New chat drops files chosen for the old one", async ({ page }) => {
   await page.getByRole("button", { name: "New chat" }).click();
   await expect(page.locator(".uploads")).toHaveCount(0);
 });
+
+test("the sign that a reply is coming can be seen in any accent", async ({ page }) => {
+  await openChat(page);
+  await ask(page, "never");
+  for (const [theme, accent] of [["dark", "#27408b"], ["dark", "#000"], ["light", "#ffe14d"], ["light", "#fff"]]) {
+    await page.evaluate((look) => (window as any).ChatbotWidget.update(look), { theme, accent });
+    const contrast = await status(page).locator("rect").first().evaluate((bar) => {
+      const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const light = (color: string) => {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data).map((x) => {
+          const c = x / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+      };
+      const [a, b] = [light(getComputedStyle(bar).fill), light(getComputedStyle(bar.closest(".panel")!).backgroundColor)];
+      return Math.max(a, b) / Math.min(a, b);
+    });
+    expect(contrast, `${accent} on ${theme}`).toBeGreaterThan(3);
+  }
+});

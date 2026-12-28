@@ -70,6 +70,7 @@ function draw({ base, sources, hostCss, old, place: given }: Options) {
     if (settings.accent && !on) warn(`"accent" isn't a colour: ${settings.accent}`);
     container.style.setProperty("--accent", on ? settings.accent : "");
     container.style.setProperty("--on-accent", on || "");
+    container.style.fontFamily = settings.font;
     launcher.setAttribute("aria-label", chatLabel(settings.title));
   };
   system.addEventListener("change", applyLook);

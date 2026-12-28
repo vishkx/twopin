@@ -1,3 +1,4 @@
+import "@fontsource-variable/geist";
 import "@fontsource/big-shoulders-display/latin-800.css";
 import "@fontsource/bowlby-one/latin-400.css";
 import "@fontsource/italiana/latin-400.css";
@@ -31,6 +32,7 @@ page.ChatbotConfig = {
   title: site.name,
   greeting: site.greeting,
   accent: site.accent,
+  font: "inherit",
   storage: "none",
   suggestions: site.questions,
   handler: async function* (messages: { content: string }[]) {

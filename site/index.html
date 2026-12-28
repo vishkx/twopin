@@ -20,25 +20,45 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="in top"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.200 0 9 3.500 9 8.400s-3.800 8.400-9 8.400c-1.300 0-2.500-.2-3.600-.6L4 21l1-4.100c-1.300-1.500-2-3.300-2-5.500C3 6.500 6.800 3 12 3Z"/><rect x="8.300" y="8.600" width="2.200" height="5.600" rx="1.100"/><rect x="13.500" y="8.600" width="2.200" height="5.600" rx="1.100"/></svg>Twopin
-<nav aria-label="This page"><a href="#backend">Backend</a><a href="#built-in">What's built in</a><a href="#settings">Settings</a><a href="https://github.com/vishkx/twopin">GitHub</a></nav></header>
+<header class="top"><div class="in"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.200 0 9 3.500 9 8.400s-3.800 8.400-9 8.400c-1.300 0-2.500-.2-3.600-.6L4 21l1-4.100c-1.300-1.500-2-3.300-2-5.500C3 6.500 6.800 3 12 3Z"/><rect x="8.300" y="8.600" width="2.200" height="5.600" rx="1.100"/><rect x="13.500" y="8.600" width="2.200" height="5.600" rx="1.100"/></svg>Twopin
+<nav aria-label="This page"><a href="#built-in">What's built in</a><a href="#backend">Backend</a><a href="#settings">Settings</a><a href="https://github.com/vishkx/twopin">GitHub</a></nav></div></header>
 <main id="main">
-<div class="in"><h1>Plug a chat into any website</h1><p class="lead">Paste one script tag and point it at your own backend. Change the tag below and watch the chat on the sample shop follow.</p></div>
-<div class="stage"><div class="in">
+<div class="hero"><div class="in">
+ <div class="pitch">
+  <h1>Plug a chat into any website</h1>
+  <p class="lead">One script tag, and your own backend writes the replies. Try it on four different sites.</p>
+  <div class="pick" role="group" aria-label="Sample site"></div>
+ </div>
+ <div class="win"><iframe id="shop" src="/shop.html?site=hotel" title="Sample site with the chat"></iframe></div>
  <div class="tag"><div class="code">
   <div class="o"><span class="k">&lt;script async</span></div>
   <div class="src"><span class="k">src=</span><span>"https://twopin.vishkx.com/v1.js"</span></div>
   <div><span class="k">data-endpoint=</span><input type="text" data-k="endpoint" aria-label="Your chat address" value="/api/chat"></div>
-  <div><span class="k">data-title=</span><input type="text" data-k="title" aria-label="Title" value="Halden Cycles"></div>
-  <div><span class="k">data-greeting=</span><input type="text" data-k="greeting" aria-label="Greeting" value="Hi. What needs fixing?"></div>
-  <div><span class="k">data-accent=</span><span class="sw" role="group" aria-label="Accent colour"></span></div>
-  <div><span class="k">data-theme=</span><select data-k="theme" aria-label="Theme"><option>auto</option><option>light</option><option>dark</option></select></div>
-  <div><span class="k">data-position=</span><select data-k="position" aria-label="Position"><option>bottom-right</option><option>bottom-left</option></select></div>
+  <div id="more" hidden>
+   <div><span class="k">data-title=</span><input type="text" data-k="title" aria-label="Title" value="Casa Maré"></div>
+   <div><span class="k">data-greeting=</span><input type="text" data-k="greeting" aria-label="Greeting" value="Good evening. How can we help?"></div>
+   <div><span class="k">data-accent=</span><span class="sw" role="group" aria-label="Accent colour"></span></div>
+   <div><span class="k">data-theme=</span><select data-k="theme" aria-label="Theme"><option>auto</option><option>light</option><option>dark</option></select></div>
+   <div><span class="k">data-position=</span><select data-k="position" aria-label="Position"><option>bottom-right</option><option>bottom-left</option></select></div>
+  </div>
   <div class="o"><span class="k">&gt;&lt;/script&gt;</span></div></div>
-  <div class="go"><button class="btn" id="copy">Copy script tag</button><span role="status" id="said">Paste it before &lt;/body&gt;</span></div>
+  <div class="go"><button class="btn" id="copy">Copy script tag</button><button class="btn quiet" id="tune" aria-expanded="false" aria-controls="more">Change the look</button><span role="status" id="said"></span></div>
  </div>
- <div class="win"><iframe id="shop" src="/shop.html" title="Sample shop with the chat"></iframe></div>
 </div></div>
+
+<section class="b in" id="built-in"><h2>Already built in</h2>
+<div class="shows">
+ <figure><div class="pic reply" aria-hidden="true"><div class="q">Which plan is cheapest?</div><div class="a"><p>Paying yearly saves the most:</p><table><tr><th>Plan</th><th>Month</th><th>Year</th></tr><tr><td>Solo</td><td>€8</td><td>€72</td></tr><tr><td>Team</td><td>€20</td><td>€180</td></tr></table></div></div>
+  <figcaption><strong>Tidy, safe replies</strong>Lists, tables and code are formatted. HTML in a reply never runs on your site.</figcaption></figure>
+ <figure><div class="pic talk" aria-hidden="true"><div class="file"><i>PDF</i><span>invoice-march.pdf</span></div><div class="box"><span class="wave"></span><span class="mic"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span></div></div>
+  <figcaption><strong>Files and voice</strong>Visitors can speak their message, or attach images, PDFs and text files.</figcaption></figure>
+ <figure><div class="pic hand" aria-hidden="true"><div class="phone"><div class="bar"><svg class="mark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3c5.200 0 9 3.500 9 8.400s-3.800 8.400-9 8.400c-1.300 0-2.500-.2-3.600-.6L4 21l1-4.100c-1.300-1.500-2-3.300-2-5.500C3 6.500 6.800 3 12 3Z"/><rect x="8.300" y="8.600" width="2.200" height="5.600" rx="1.100"/><rect x="13.500" y="8.600" width="2.200" height="5.600" rx="1.100"/></svg>Your site</div><div class="q">Are you open today?</div><div class="a"><p>Yes, until 18:00. Come by any time.</p></div></div></div>
+  <figcaption><strong>Phones and keyboards</strong>Full screen on phones, usable without a mouse, and labelled for screen readers.</figcaption></figure>
+</div>
+<dl>
+<div><dt>Small</dt><dd>The script tag loads about 4 KB. The rest waits until a visitor reaches for the chat.</dd></div>
+<div><dt>Keeps its looks</dt><dd>Your site's styles can't break the chat, and the chat can't change your site.</dd></div>
+<div><dt>Stop, retry and pick up again</dt><dd>Replies can be stopped or asked for again, and the chat is still there after a reload.</dd></div></dl></section>
 
 <section class="b in two" id="backend"><div><h2>Your backend writes the replies</h2>
 <p>The widget sends the conversation to your address. Send back plain text, JSON or an OpenAI-style stream, and it shows the reply as it arrives.</p>
@@ -86,14 +106,6 @@ def chat(body: dict):
                 yield part.choices[0].delta.content or ""
 
     return StreamingResponse(reply(), media_type="text/plain")</code></pre></div></section>
-
-<section class="b in" id="built-in"><h2>Already built in</h2><dl>
-<div><dt>Small</dt><dd>The script tag loads about 4 KB. The rest waits until a visitor reaches for the chat.</dd></div>
-<div><dt>Keeps its looks</dt><dd>Your site's styles can't break the chat, and the chat can't change your site.</dd></div>
-<div><dt>Stop, retry and pick up again</dt><dd>Replies can be stopped or asked for again, and the chat is still there after a reload.</dd></div>
-<div><dt>Files and voice</dt><dd>Visitors can speak their message, or attach images, PDFs and text files.</dd></div>
-<div><dt>Phones and keyboards</dt><dd>Full screen on phones, usable without a mouse, and labelled for screen readers.</dd></div>
-<div><dt>Safe replies</dt><dd>Lists, tables and code are formatted. HTML in a reply never runs on your site.</dd></div></dl></section>
 
 <section class="b in" id="settings"><h2>Settings</h2><div class="scroll"><table>
 <tr><td><code>data-endpoint</code></td><td>Your chat address. The only one you need.</td></tr>

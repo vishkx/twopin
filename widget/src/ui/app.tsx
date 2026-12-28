@@ -72,6 +72,17 @@ export function App({
       <header>
         <Mark size={22} />
         <h2 dir="auto">{settings.title}</h2>
+        {chat.old?.toggleTheme && (
+          <button
+            type="button"
+            class="tool"
+            aria-label="Dark theme"
+            aria-pressed={settings.theme === "dark"}
+            onClick={() => host.update?.({ theme: settings.theme === "dark" ? "light" : "dark" })}
+          >
+            <Icon name={settings.theme === "dark" ? "sun" : "moon"} />
+          </button>
+        )}
         <button
           type="button"
           class="tool"
@@ -89,7 +100,7 @@ export function App({
           </button>
         )}
       </header>
-      <Log {...{ chat, state, settings, render, open, input }} />
+      <Log key={state.loads} {...{ chat, state, settings, render, open, input }} />
       <Composer {...{ chat, state, settings, input, open }} />
       <p class="note">AI replies can be wrong.</p>
       <Announcer state={state} panel={panel} />
@@ -175,9 +186,16 @@ function Log({
         {!messages.length && !notice && (
           <div class="empty">
             <Mark size={34} />
-            <p class="greeting" dir="auto">
-              {settings.greeting}
-            </p>
+            {chat.old && render ? (
+              // The old widget formatted its first message too
+              <div class="greeting text" dir="auto">
+                {render(settings.greeting, false) as any}
+              </div>
+            ) : (
+              <p class="greeting" dir="auto">
+                {settings.greeting}
+              </p>
+            )}
             {settings.suggestions.map((text) => (
               <button
                 type="button"
@@ -198,17 +216,17 @@ function Log({
           const last = i === turns.length - 1;
           return (
             <div key={turn[0].id} class={last && newest !== first.current ? "turn roomy" : "turn"}>
-              {turn.map((message) =>
+              {turn.map((message, n) =>
                 message.role === "user" ? (
                   <Question key={message.id} message={message} />
                 ) : (
                   <Reply
-                    key="reply"
+                    key={`reply${n}`}
                     message={message}
                     chat={chat}
                     render={render}
                     replying={last && status === "replying"}
-                    last={last && status === "idle"}
+                    last={last && status === "idle" && !chat.old}
                   />
                 ),
               )}
@@ -264,8 +282,10 @@ function Announcer({
     else if (state.status === "idle" && was !== "idle") {
       const last = state.messages[state.messages.length - 1];
       // The text as shown, without Markdown's symbols
-      const shown = panel.current!.querySelectorAll<HTMLElement>(".reply .text");
-      setText(last?.role === "assistant" ? shown[shown.length - 1].innerText : "");
+      const shown = panel.current!.querySelectorAll<HTMLElement>(".turn:last-of-type .reply .text");
+      setText(
+        last?.role === "assistant" ? Array.from(shown, (reply) => reply.innerText).join("\n") : "",
+      );
     }
   }, [state, panel]);
   return (
@@ -302,8 +322,14 @@ function useFullScreen(panel: { current: HTMLElement | null }, on: boolean) {
     if (!on) return;
     const page = document.documentElement;
     const overflow = page.style.overflow;
-    page.style.overflow = "hidden";
     const box = panel.current!;
+    // Also lets go when the page itself hides or removes the chat
+    const lock = () => {
+      page.style.overflow = box.getClientRects().length ? "hidden" : overflow;
+    };
+    lock();
+    const observer = new ResizeObserver(lock);
+    observer.observe(box);
     const view = window.visualViewport;
     const fit = () => {
       box.style.top = `${view!.offsetTop}px`;
@@ -315,6 +341,7 @@ function useFullScreen(panel: { current: HTMLElement | null }, on: boolean) {
       view.addEventListener("scroll", fit);
     }
     return () => {
+      observer.disconnect();
       page.style.overflow = overflow;
       box.style.top = box.style.height = "";
       view?.removeEventListener("resize", fit);

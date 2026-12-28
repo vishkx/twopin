@@ -39,7 +39,9 @@ export function Composer({
   const busy = state.status !== "idle";
   const sending = uploads.some((u) => u.state === "sending");
   const files = uploads.flatMap((u) => (u.ref ? [u.ref] : []));
-  const ready = !sending && (!!state.draft.trim() || files.length > 0);
+  const { old } = chat;
+  // The old API was never sent a message without text
+  const ready = !sending && (!!state.draft.trim() || (!old && files.length > 0));
 
   useLayoutEffect(() => {
     const box = input.current!;
@@ -69,8 +71,8 @@ export function Composer({
 
   async function add(list: FileList | null) {
     const chosen = Array.from(list ?? []);
-    const good = chosen.filter((f) => allowed(f.type) && f.size <= MOST_BYTES);
-    const taken = good.slice(0, MOST_FILES - uploads.length);
+    const good = chosen.filter((f) => old || (allowed(f.type) && f.size <= MOST_BYTES));
+    const taken = old ? good : good.slice(0, MOST_FILES - uploads.length);
     setProblem(
       good.length < chosen.length
         ? "Only images, PDF and text files up to 10 MB."
@@ -80,8 +82,12 @@ export function Composer({
     );
     const added = taken.map((file): Upload => ({ id: nextId++, file, state: "sending" }));
     setUploads((all) => [...all, ...added]);
+    const { sessionId } = chat;
     for (const upload of added) {
-      const change = await send(upload.file, settings).then(
+      // New chat was pressed: the rest belonged to the old one
+      if (chat.sessionId !== sessionId) return;
+      const sent = old ? old.upload(upload.file, chat.sessionId) : send(upload.file, settings);
+      const change = await sent.then(
         (ref): Partial<Upload> => ({ state: "done", ref }),
         (error): Partial<Upload> => {
           console.error("[chatbot]", error);
@@ -161,7 +167,7 @@ export function Composer({
               type="file"
               hidden
               multiple
-              accept={FILE_TYPES}
+              accept={old?.fileTypes ?? FILE_TYPES}
               onChange={(e) => {
                 void add(e.currentTarget.files);
                 e.currentTarget.value = "";

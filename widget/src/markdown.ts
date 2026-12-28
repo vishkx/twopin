@@ -140,7 +140,7 @@ export function createRenderer(h: H, { Code, Block }: Parts): RenderMarkdown {
 }
 
 const MAX_DEPTH = 40;
-const TOO_NESTED = /^(?:[ \t]*(?:[>*+-]|\d{1,9}[.)])){40}/m;
+export const TOO_NESTED = /^(?:[ \t]*(?:[>*+-]|\d{1,9}[.)])){40}/m;
 
 const NAMED = new Map([
   ["amp", "&"],

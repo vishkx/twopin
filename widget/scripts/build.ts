@@ -34,7 +34,16 @@ rmSync(out, { recursive: true, force: true });
 const parts = await Promise.all([
   one("core.tsx", "v1/core.js", "es"),
   one("markdown.ts", "v1/markdown.js", "es"),
+  one("old/core.ts", "sdk/v1/old.js", "es"),
+  one("old/markdown.ts", "sdk/v1/old-markdown.js", "es"),
 ]);
 const hash = createHash("sha256");
 parts.forEach((part) => hash.update(part));
-await one("loader.ts", "v1.js", "iife", hash.digest("hex").slice(0, 10));
+const version = hash.digest("hex").slice(0, 10);
+await Promise.all([
+  one("loader.ts", "v1.js", "iife", version),
+  // The old widget's addresses. Everything it needs is in sdk/, as some sites host that folder themselves.
+  // Its chatbot.css still comes from the old build.
+  one("old/embed.ts", "sdk/embed-chatbot.js", "iife", version),
+  one("old/bundle.ts", "sdk/chatbot.bundle.js", "iife", version),
+]);

@@ -1,14 +1,14 @@
 import { render } from "preact";
-import { Chat } from "./chat";
+import { Chat, type Old } from "./chat";
 import type { Core, Host } from "./contract";
 import { addStyles } from "./styles";
 import { App, type Opened } from "./ui/app";
 import css from "./ui/panel.css?inline";
 
-export function start(host: Host): Core {
+export function start(host: Host, old?: Old): Core {
   let settings = host.settings;
   let opened: Opened = { open: false, focus: 0 };
-  const chat = new Chat(() => settings, host.emit);
+  const chat = new Chat(() => settings, host.emit, old);
 
   addStyles(host.root, css);
   const place = document.createElement("div");

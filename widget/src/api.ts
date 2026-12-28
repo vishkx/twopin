@@ -11,7 +11,7 @@ export class ChatError extends Error {
   }
 }
 
-const GENERIC = "Something went wrong and the reply didn't arrive.";
+export const GENERIC = "Something went wrong and the reply didn't arrive.";
 const FIRST_ANSWER_MS = 60_000;
 
 /** Sends the chat and yields the reply's text as it arrives. Throws ChatError, or AbortError after a stop. */
@@ -73,14 +73,24 @@ async function post(
   sessionId: string,
   signal: AbortSignal,
 ): Promise<Response> {
-  try {
+  return reach(async () => {
     const headers = await readHeaders(settings);
-    return await fetch(settings.endpoint, {
+    return fetch(settings.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify({ messages, session_id: sessionId, stream: true }),
       signal,
     });
+  }, signal);
+}
+
+/** Runs a request. If it can't get through, throws an error that says the message never arrived. */
+export async function reach(
+  request: () => Promise<Response>,
+  signal: AbortSignal,
+): Promise<Response> {
+  try {
+    return await request();
   } catch (error) {
     // Firefox and Safari end requests just before the page goes away, which looks the
     // same as being offline. Wait a moment: if the page is leaving, nothing more happens.
@@ -102,10 +112,7 @@ export async function* readReply(response: Response): AsyncGenerator<string> {
     let shown: string | undefined;
     if (type.includes("json")) shown = safeError(await response.json().catch(() => null));
     else void response.body?.cancel();
-    throw new ChatError(
-      shown ??
-        (response.status === 429 ? "Too many messages. Wait a moment and try again." : GENERIC),
-    );
+    throw new ChatError(shown ?? failure(response));
   }
   if (type.includes("text/html")) {
     console.error("[chatbot] The endpoint answered with a web page. Check its address.");
@@ -136,6 +143,9 @@ export async function* readReply(response: Response): AsyncGenerator<string> {
     yield textOf(chunk);
   }
 }
+
+export const failure = ({ status }: Response) =>
+  status === 429 ? "Too many messages. Wait a moment and try again." : GENERIC;
 
 /** The text in a finished reply or a streamed chunk, in our short form or OpenAI's */
 function textOf(data: any): string {
@@ -199,7 +209,7 @@ function abortError() {
   return new DOMException("Stopped", "AbortError");
 }
 
-function orAbort<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+export function orAbort<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   return new Promise((resolve, reject) => {
     if (signal.aborted) reject(abortError());
     const onAbort = () => reject(abortError());

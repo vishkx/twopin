@@ -14,6 +14,18 @@ export interface Host {
   close(): void;
   emit(event: EventName, detail?: unknown): void;
   loadMarkdown(): Promise<{ createRenderer(h: H, parts: Parts): RenderMarkdown }>;
+  /** Only for embeds of the old widget */
+  old?: OldConfig;
+  update?(changes: Record<string, unknown>): void;
+}
+
+/** What only the old widget's config had */
+export interface OldConfig {
+  url: string;
+  token: string;
+  /** Empty when the page didn't choose one */
+  sessionId: string;
+  toggleTheme: boolean;
 }
 
 export interface Core {

@@ -1,0 +1,7 @@
+/* Unlike the new widget, a page may hide or restyle the element around the old one */
+.chat {
+  all: initial;
+  visibility: inherit;
+  position: relative;
+  z-index: 2147483000;
+}

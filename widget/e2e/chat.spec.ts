@@ -220,7 +220,7 @@ test("New chat drops files chosen for the old one", async ({ page }) => {
 test("the sign that a reply is coming can be seen in any accent", async ({ page }) => {
   await openChat(page);
   await ask(page, "never");
-  for (const [theme, accent] of [["dark", "#27408b"], ["dark", "#000"], ["light", "#ffe14d"], ["light", "#fff"]]) {
+  for (const [theme, accent] of [["dark", "#27408b"], ["dark", "#000"], ["light", "#ffe14d"], ["light", "#fff"], ["dark", "#0002"]]) {
     await page.evaluate((look) => (window as any).ChatbotWidget.update(look), { theme, accent });
     const contrast = await status(page).locator("rect").first().evaluate((bar) => {
       const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
@@ -233,9 +233,81 @@ test("the sign that a reply is coming can be seen in any accent", async ({ page 
         });
         return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
       };
-      const [a, b] = [light(getComputedStyle(bar).fill), light(getComputedStyle(bar.closest(".panel")!).backgroundColor)];
+      // The bar second, so a see-through one is mixed with what is behind it
+      const [a, b] = [light(getComputedStyle(bar.closest(".panel")!).backgroundColor), light(getComputedStyle(bar).fill)];
       return Math.max(a, b) / Math.min(a, b);
     });
     expect(contrast, `${accent} on ${theme}`).toBeGreaterThan(3);
   }
+});
+
+test("a removed file is never uploaded, and none are after the chat is gone", async ({ page }) => {
+  const seen: string[] = [];
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await page.route("**/api/upload", async (route) => {
+    seen.push(/filename="([^"]+)"/.exec(route.request().postDataBuffer()!.toString())![1]);
+    await held;
+    await route.fulfill({ json: { url: "/files/x" } }).catch(() => {});
+  });
+  const pick = async (...names: string[]) =>
+    page
+      .locator("input[type=file]")
+      .setInputFiles(names.map((name) => ({ name, mimeType: "text/plain", buffer: Buffer.from("x") })));
+  await openChat(page, "/styled");
+  await pick("a.txt", "b.txt", "c.txt", "d.txt");
+  await expect.poll(() => seen).toEqual(["a.txt"]);
+  await page.getByRole("button", { name: "Remove b.txt" }).click();
+  // Removing the one on its way ends it, so the next can start
+  await page.getByRole("button", { name: "Remove a.txt" }).click();
+  await expect.poll(() => seen).toEqual(["a.txt", "c.txt"]);
+  await page.evaluate(() => (window as any).ChatbotWidget.destroy());
+  release();
+  await page.waitForTimeout(300);
+  expect(seen).toEqual(["a.txt", "c.txt"]);
+});
+
+test("an upload answer without an address counts as failed", async ({ page }) => {
+  await openChat(page, "/styled");
+  for (const [i, json] of [{}, { url: "" }, { url: { a: 1 } }].entries()) {
+    await page.route("**/api/upload", (route) => route.fulfill({ json }));
+    await page
+      .locator("input[type=file]")
+      .setInputFiles({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("hi") });
+    await expect(page.locator(".uploads li.failed")).toHaveCount(i + 1);
+  }
+});
+
+test("the microphone stops when the page switches voice off", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).listening = 0;
+    (window as any).SpeechRecognition = class {
+      start() {
+        (window as any).listening++;
+      }
+      abort() {
+        (window as any).listening--;
+      }
+    };
+  });
+  await openChat(page);
+  await page.getByRole("button", { name: "Speak" }).click();
+  await expect.poll(() => page.evaluate("listening")).toBe(1);
+  await page.evaluate(() => (window as any).ChatbotWidget.update({ voice: false }));
+  await expect.poll(() => page.evaluate("listening")).toBe(0);
+});
+
+test("a Content-Type meant for messages doesn't break uploads", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).ChatbotConfig = { headers: { "Content-Type": "application/json", "X-A": "1" } };
+  });
+  await openChat(page, "/styled");
+  const request = page.waitForRequest("**/api/upload");
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("hi") });
+  const headers = (await request).headers();
+  expect(headers["content-type"]).toMatch(/^multipart\/form-data; boundary=/);
+  expect(headers["x-a"]).toBe("1");
+  await expect(page.locator(".uploads li.done")).toHaveCount(1);
 });

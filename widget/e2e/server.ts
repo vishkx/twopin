@@ -140,6 +140,7 @@ const OLD_PAGES: Record<string, (key: string) => string> = {
   own: (key) => page('<div id="chatbot-container"></div>' + oldConfig(key) + oldTag()),
   both: (key) => page(oldConfig(key) + tag() + oldTag()),
   empty: () => page(oldTag()),
+  fresh: () => page('<script>window.ChatbotConfig={endpoint:"/api/chat"}</script>' + oldTag()),
   loader: (key) => page(oldConfig(key, {}, { sessionId: "full" }) + oldTag(`http://localhost:${CDN}/original/embed-chatbot.js`)),
 };
 

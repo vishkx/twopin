@@ -16,6 +16,8 @@ interface Upload {
   file: File;
   state: "sending" | "done" | "failed";
   ref?: FileRef;
+  /** Aborted when it isn't wanted any more */
+  control: AbortController;
 }
 let nextId = 0;
 
@@ -34,6 +36,7 @@ export function Composer({
 }) {
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [problem, setProblem] = useState("");
+  const controls = useRef(new Set<AbortController>());
   const picker = useRef<HTMLInputElement>(null);
   const [listening, toggleVoice, stopVoice] = useVoice(chat);
   const busy = state.status !== "idle";
@@ -49,14 +52,19 @@ export function Composer({
     box.style.height = `${Math.min(box.scrollHeight, 140)}px`;
   }, [state.draft, input]);
 
-  // Never listen while the chat is closed, and start a new chat without old files
+  // Never listen while the chat is closed or voice is off, and start a new chat without old files
   useEffect(() => {
-    if (!open) stopVoice();
-  }, [open, stopVoice]);
+    if (!open || !settings.voice) stopVoice();
+  }, [open, settings.voice, stopVoice]);
   useEffect(() => {
     stopVoice();
     setUploads([]);
     setProblem("");
+    const { current } = controls;
+    return () => {
+      current.forEach((control) => control.abort());
+      current.clear();
+    };
   }, [state.round, stopVoice]);
 
   function submit() {
@@ -80,17 +88,25 @@ export function Composer({
           ? `Up to ${MOST_FILES} files at a time.`
           : "",
     );
-    const added = taken.map((file): Upload => ({ id: nextId++, file, state: "sending" }));
+    const added = taken.map((file): Upload => ({
+      id: nextId++,
+      file,
+      state: "sending",
+      control: new AbortController(),
+    }));
+    added.forEach((u) => controls.current.add(u.control));
     setUploads((all) => [...all, ...added]);
     const { sessionId } = chat;
     for (const upload of added) {
       // New chat was pressed: the rest belonged to the old one
       if (chat.sessionId !== sessionId) return;
-      const sent = old ? old.upload(upload.file, chat.sessionId) : send(upload.file, settings);
+      const { signal } = upload.control;
+      if (signal.aborted) continue;
+      const sent = old ? old.upload(upload.file, chat.sessionId) : send(upload.file, settings, signal);
       const change = await sent.then(
         (ref): Partial<Upload> => ({ state: "done", ref }),
         (error): Partial<Upload> => {
-          console.error("[chatbot]", error);
+          if (!signal.aborted) console.error("[chatbot]", error);
           return { state: "failed" };
         },
       );
@@ -119,7 +135,10 @@ export function Composer({
                 type="button"
                 class="tool"
                 aria-label={`Remove ${u.file.name}`}
-                onClick={() => setUploads((all) => all.filter((x) => x.id !== u.id))}
+                onClick={() => {
+                  u.control.abort();
+                  setUploads((all) => all.filter((x) => x.id !== u.id));
+                }}
               >
                 <Icon name="close" size={14} />
               </button>
@@ -200,16 +219,22 @@ export function Composer({
   );
 }
 
-async function send(file: File, settings: Settings): Promise<FileRef> {
+async function send(file: File, settings: Settings, signal: AbortSignal): Promise<FileRef> {
+  const headers = await readHeaders(settings);
+  // The browser sets its own, with the boundary between the parts
+  headers.delete("Content-Type");
   const body = new FormData();
   body.append("file", file);
   const response = await fetch(settings.uploadUrl, {
     method: "POST",
-    headers: await readHeaders(settings),
+    headers,
     body,
+    signal,
   });
   if (!response.ok) throw new Error(`Upload answered ${response.status}`);
-  const url = safeUrl(String((await response.json())?.url ?? ""));
+  const given = (await response.json())?.url;
+  // An empty one would mean this page
+  const url = typeof given === "string" && given.trim() ? safeUrl(given) : undefined;
   if (!url) throw new Error("Upload answered without a usable url");
   return { url, name: file.name, type: file.type, size: file.size };
 }

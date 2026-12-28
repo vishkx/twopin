@@ -315,3 +315,9 @@ test("the previous v1.js works with the new core", async ({ page }) => {
   await ask(page, "hi");
   await expect(replies(page)).toHaveText("You said: hi");
 });
+
+test("the old script also takes the new config", async ({ page }, info) => {
+  await open(page, info, "fresh");
+  await ask(page, "**hi**");
+  await expect(replies(page).locator("strong")).toHaveText("hi");
+});

@@ -81,7 +81,10 @@ test("the request matches the documented shape", async () => {
   expect(await text(ask(make({ headers }), hello, "s1", never))).toBe("ok");
   expect(seen![0]).toBe("/chat");
   expect(JSON.parse(seen![1].body as string)).toEqual({ messages: hello, session_id: "s1", stream: true });
-  expect(seen![1].headers).toMatchObject({ Authorization: "Bearer short" });
+  const sent = () => Object.fromEntries(seen![1].headers as Headers);
+  expect(sent()).toEqual({ authorization: "Bearer short", "content-type": "application/json" });
+  await text(ask(make({ headers: () => new Headers({ "X-A": "1" }) }), hello, "s1", never));
+  expect(sent()).toMatchObject({ "x-a": "1" });
 });
 
 test("a network failure says it never arrived", async () => {
@@ -121,4 +124,32 @@ test("empty and very late replies are errors", async () => {
   expect((await failure(text(ask(make({ handler }), hello, "s", never, 20))))?.message).toBe(
     "The reply is taking too long.",
   );
+});
+
+test("an event that arrives damaged or cut off is an error, other notes are skipped", async () => {
+  const got: string[] = [];
+  const read = async (body: string) => {
+    got.length = 0;
+    for await (const part of readReply(reply(body, SSE))) if (part) got.push(part);
+  };
+  await read('data: ping\n\ndata: {"delta":"a"}\n\n');
+  expect(got).toEqual(["a"]);
+  expect(await failure(read('data: {"delta":"a"}\n\ndata: {"delta":"b'))).toBeInstanceOf(Error);
+  expect(got).toEqual(["a"]);
+});
+
+test("stop closes a Response from a handler", async () => {
+  let closed = false;
+  const stream = new ReadableStream<Uint8Array>({
+    start: (c) => c.enqueue(enc.encode("a")),
+    cancel: () => void (closed = true),
+  });
+  const settings = resolveSettings([{ endpoint: "/chat", handler: async () => new Response(stream) }], () => {});
+  const control = new AbortController();
+  const work = (async () => {
+    for await (const part of ask(settings, [], "s", control.signal)) if (part) setTimeout(() => control.abort(), 10);
+  })();
+  expect((await failure(work))?.name).toBe("AbortError");
+  await new Promise((r) => setTimeout(r, 20));
+  expect(closed).toBe(true);
 });

@@ -222,3 +222,14 @@ test("switching storage off removes what was kept", () => {
   chat.refresh();
   expect(sessionStorage.getItem("chatbot:/chat")).toBeNull();
 });
+
+test("a damaged saved chat is dropped instead of shown", () => {
+  const good = { id: "a", role: "user", text: "hi" };
+  for (const messages of [[null], [{ id: "a", role: "user" }], [{ ...good, files: [null] }], [{ ...good, files: 1 }]]) {
+    sessionStorage.setItem("chatbot:/chat", JSON.stringify({ messages, sessionId: "s", draft: "", v: 1, at: Date.now() }));
+    expect(texts(make({}))).toEqual([]);
+  }
+  const files = [{ url: "https://a.b/c", name: "c", type: "", size: 1 }];
+  sessionStorage.setItem("chatbot:/chat", JSON.stringify({ messages: [{ ...good, files }], sessionId: "s", draft: "", v: 1, at: Date.now() }));
+  expect(texts(make({}))).toEqual(["hi"]);
+});

@@ -37,7 +37,7 @@ Anyone who can open your site can call this address. Limit how often it can be u
 ## What's built in
 
 - About 4 KB on page load. The rest (about 40 KB) waits until a visitor reaches for the chat.
-- Your site's styles can't break it, and it can't change your site
+- Your site's styles don't change how it looks, and it can't change your site
 - Replies appear as they are written, with stop, retry and copy
 - Lists, tables, links and code are formatted. HTML in a reply shows as text and never runs.
 - The chat is still there after a reload
@@ -63,7 +63,7 @@ Set these on the script tag as `data-...`, or without `data-` and in camelCase i
 | `data-size` | `md` | `sm`, `md`, `lg`, `xl` or `full` |
 | `data-upload-url` | | Turns on file uploads and says where they go |
 | `data-voice` | `true` | `false` hides the microphone |
-| `data-storage` | `tab` | Keep the chat for the `tab`, the `browser` (a week) or `none` |
+| `data-storage` | `tab` | Keep the chat for the `tab`, the `browser` or `none`. A kept chat ends after a week without use. |
 
 Two more need code, so they only work in `window.ChatbotConfig`, set before the script tag:
 
@@ -76,6 +76,8 @@ Two more need code, so they only work in `window.ChatbotConfig`, set before the 
   };
 </script>
 ```
+
+If visitors sign in to your site, set `storage: "none"`. Otherwise the next person to sign in on the same device can see the last chat.
 
 `handler: async (messages, { signal, sessionId }) => ...` replaces the endpoint. Return a string, a `Response`, or an async generator that yields text.
 
@@ -101,7 +103,7 @@ Answer in any of these ways:
 
 To show your own error message, answer with an error status and `{ "error": "We're closed today." }`. Keep it under 200 characters.
 
-**Uploads:** each file arrives as a `POST` with a form field called `file`. Answer with `{ "url": "https://..." }`. The next message then has `files: [{ url, name, type, size }]`. Remove `files` before you pass messages to an AI service that doesn't know it.
+**Uploads:** each file arrives as a `POST` with a form field called `file`. Visitors can add up to five images, PDFs or text files of 10 MB each. Answer with `{ "url": "https://..." }`. The next message then has `files: [{ url, name, type, size }]`. Remove `files` before you pass messages to an AI service that doesn't know it.
 
 **Another domain:** if your backend isn't on the same domain as your site, it needs CORS headers that allow your site.
 
@@ -127,7 +129,7 @@ bun install
 bun run build
 ```
 
-Serve `dist/v1.js` and the `dist/v1/` folder from the same place, and point the script tag at your `v1.js`. If that's a different domain from your site, send `Access-Control-Allow-Origin: *` with them.
+Serve `dist/v1.js`, `dist/licences.txt` and the `dist/v1/` folder from the same place, and point the script tag at your `v1.js`. If that's a different domain from your site, send `Access-Control-Allow-Origin: *` with them.
 
 ## The older script
 
@@ -145,6 +147,7 @@ It includes:
 
 - [Preact](https://preactjs.com) and [marked](https://marked.js.org), MIT
 - Icons from [Phosphor](https://phosphoricons.com), MIT
+- Styles from [Tailwind CSS](https://tailwindcss.com) in the older script's files, MIT
 - [Geist](https://vercel.com/font), on the demo site only, SIL Open Font License
 
 Their full texts are in [licences.txt](https://twopin.vishkx.com/licences.txt), and the built files point to it.

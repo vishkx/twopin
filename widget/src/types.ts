@@ -18,7 +18,6 @@ export type Handler = (
 ) => HandlerResult | Promise<HandlerResult>;
 export type HandlerResult = string | Response | AsyncIterable<string>;
 
-export type Headers = Record<string, string>;
 
 export interface Settings {
   endpoint: string;
@@ -34,7 +33,7 @@ export interface Settings {
   size: "sm" | "md" | "lg" | "xl" | "full";
   uploadUrl: string;
   voice: boolean;
-  headers?: Headers | (() => Headers | Promise<Headers>);
+  headers?: HeadersInit | (() => HeadersInit | Promise<HeadersInit>);
   handler?: Handler;
   storage: "tab" | "browser" | "none";
 }

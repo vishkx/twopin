@@ -4,17 +4,20 @@ import { expect, test } from "@playwright/test";
 test.use({ baseURL: "http://localhost:4813" });
 
 test("the demo plays a conversation on each sample site", async ({ page }) => {
+  test.slow();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   const shop = page.frameLocator("#shop");
-  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre");
+  // It takes its time, as a real one would
+  const played = { timeout: 12_000 };
+  await expect(shop.locator(".reply td").first()).toHaveText("Flat tyre", played);
 
   const hotel = page.getByRole("button", { name: "Hotel" });
   await hotel.click();
   await expect(hotel).toHaveAttribute("aria-pressed", "true");
   await expect(shop.locator("h1")).toHaveText("Rooms above the sea");
-  await expect(shop.locator(".reply li").first()).toContainText("blue side door");
+  await expect(shop.locator(".reply li").first()).toContainText("blue side door", played);
   await expect(shop.locator("button.launcher")).toHaveCSS("background-color", "rgb(39, 64, 139)");
   // Playing it never takes the visitor away from what they were doing
   expect(await page.evaluate(() => scrollY)).toBe(0);

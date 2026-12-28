@@ -58,7 +58,10 @@ addEventListener("chatbot:ready", async () => {
   if (!taken) void page.ChatbotWidget.send(site.questions[0]);
 });
 addEventListener("message", (event) => {
-  if (event.origin === location.origin && event.source === parent) page.ChatbotWidget?.update(event.data);
+  if (event.origin !== location.origin || event.source !== parent) return;
+  page.ChatbotWidget?.update(event.data);
+  // The words make room on the other side
+  document.body.dataset.side = event.data.position === "bottom-left" ? "left" : "right";
 });
 
 // Added here so that the settings above are there before it starts

@@ -9,6 +9,7 @@
     "build:sdk": "vite build --config vite.sdk.config.ts",
     "copy:sdk": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('dist/sdk',{recursive:true});fs.readdirSync('dist-sdk').forEach(f=>fs.copyFileSync(path.join('dist-sdk',f),path.join('dist/sdk',f)));\"",
     "lint": "eslint .",
+    "test": "bun test tests",
     "preview": "vite preview",
     "preview:sdk": "vite preview --config vite.sdk.config.ts"
   },
@@ -66,7 +67,6 @@
     "react-resizable-panels": "^2.1.7",
     "recharts": "^2.15.0",
     "rehype-mathjax": "^6.0.0",
-    "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.0",
     "sonner": "^1.7.1",
     "tailwind-merge": "^2.5.5",

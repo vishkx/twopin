@@ -20,11 +20,8 @@ import { useCustomChat } from "@/hooks/useCustomChat";
 import { motion } from "framer-motion";
 import { Check, Copy, CornerDownLeft, Mic, MicOff, Paperclip, RefreshCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import Markdown from "react-markdown";
-import rehypeMathjax from "rehype-mathjax";
-import remarkGfm from "remark-gfm";
-import rehypeRaw from 'rehype-raw';
 import CodeDisplayBlock from "./code-display-block";
+import { MessageMarkdown } from "./message-markdown";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 import { siteConfig } from "@/config";
@@ -579,14 +576,7 @@ export default function ChatSupport() {
                     .map((part: string, index: number) => {
                       if (index % 2 === 0) {
                         return (
-                          <Markdown
-                            key={index}
-                            rehypePlugins={[rehypeMathjax, rehypeRaw]}
-                            remarkPlugins={[remarkGfm]}
-                            className="prose-reset space-y-4"
-                          >
-                            {part}
-                          </Markdown>
+                          <MessageMarkdown key={index}>{part}</MessageMarkdown>
                         );
                       } else {
                         const [langLine, ...codeLines] = part.split("\n");

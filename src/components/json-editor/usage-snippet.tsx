@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Code, Copy, Check } from "lucide-react";
+import { buildUsageSnippet } from "@/lib/usage-snippet";
 import { toast } from "sonner";
 
 interface UsageSnippetProps {
@@ -13,11 +14,7 @@ export function UsageSnippet({ configJson }: UsageSnippetProps) {
   // Generate the usage code snippet based on current config
   const generateUsageSnippet = () => {
     try {
-      const parsedConfig = JSON.parse(configJson);
-      return `<script>
-  window.ChatbotConfig = ${JSON.stringify(parsedConfig, null, 4).split('\n').map((line, i) => i === 0 ? line : '  ' + line).join('\n')};
-</script>
-<script src="https://chatbot.vishkx.com/sdk/embed-chatbot.js" async></script>`;
+      return buildUsageSnippet(JSON.parse(configJson));
     } catch {
       return `<script>
   window.ChatbotConfig = {

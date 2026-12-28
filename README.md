@@ -105,8 +105,7 @@ Add this snippet to your website's HTML:
     },
     api: {
       url: "YOUR_API_ENDPOINT",
-      token: "YOUR_API_TOKEN",
-      sessionId: "UNIQUE_SESSION_ID" // Optional: Auto-generated if not provided
+      token: "YOUR_API_TOKEN" // Visible to every visitor, so never use a secret key
     }
   };
 </script>

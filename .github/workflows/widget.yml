@@ -43,7 +43,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run --cwd widget build
       - run: bun run --cwd site build
-      - run: bunx playwright install --with-deps ${{ matrix.browser }}
+      # The download sometimes gets stuck, and a second try is quick
+      - run: |
+          for try in 1 2 3; do
+            timeout --kill-after=10s 4m bunx playwright install --with-deps ${{ matrix.browser }} && exit 0
+            echo "Try $try didn't finish"
+          done
+          exit 1
         working-directory: widget
       - run: bunx playwright test --project=${{ matrix.project }}
         working-directory: widget

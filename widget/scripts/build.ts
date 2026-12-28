@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, rmSync } from "node:fs";
+import { cpSync, readFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "vite";
 
@@ -12,8 +12,6 @@ async function one(entry: string, file: string, format: "es" | "iife", version =
     root: dir,
     configFile: false,
     logLevel: "warn",
-    // Otherwise the old site's Tailwind setup is picked up
-    css: { postcss: { plugins: [] } },
     define: { __VERSION__: JSON.stringify(version) },
     build: {
       outDir: out,
@@ -43,7 +41,8 @@ const version = hash.digest("hex").slice(0, 10);
 await Promise.all([
   one("loader.ts", "v1.js", "iife", version),
   // The old widget's addresses. Everything it needs is in sdk/, as some sites host that folder themselves.
-  // Its chatbot.css still comes from the old build.
+  // static/chatbot.css is the old widget's own, for browsers that kept its old bundle.
   one("old/embed.ts", "sdk/embed-chatbot.js", "iife", version),
   one("old/bundle.ts", "sdk/chatbot.bundle.js", "iife", version),
 ]);
+cpSync(resolve(dir, "static"), resolve(out, "sdk"), { recursive: true });

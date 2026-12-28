@@ -1,4 +1,4 @@
-name: Widget
+name: Checks
 on:
   pull_request:
   push:
@@ -18,12 +18,10 @@ jobs:
         with:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
-      - run: bunx eslint widget site --max-warnings 0
-      - run: bun run --cwd widget typecheck
-      - run: bun run --cwd site typecheck
-      - run: bun run --cwd widget test
+      - run: bun run lint
+      - run: bun run typecheck
       - run: bun run test
-      - run: bun run --cwd widget build
+      - run: bun run build
       - run: bun run --cwd widget size
   browsers:
     runs-on: ubuntu-latest

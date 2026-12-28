@@ -159,3 +159,15 @@ test("fits the screen and passes the accessibility checks", async ({ page }) => 
   await expect(page.frameLocator("#shop").locator(".chat.dark")).toHaveCount(1);
   await look();
 });
+
+test("the first screen fills a big monitor", async ({ page, isMobile }) => {
+  test.skip(isMobile, "A monitor");
+  await page.setViewportSize({ width: 1905, height: 959 });
+  await page.goto("/");
+  const { bottom, width } = await page.evaluate(() => ({
+    bottom: document.querySelector(".hero")!.getBoundingClientRect().bottom,
+    width: document.querySelector(".hero .in")!.clientWidth,
+  }));
+  expect(bottom).toBeGreaterThanOrEqual(959);
+  expect(width).toBeGreaterThan(1600);
+});

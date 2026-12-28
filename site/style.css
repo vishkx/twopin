@@ -10,7 +10,7 @@ body{margin:0;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 a{color:inherit;text-underline-offset:3px}
-.in{max-width:1320px;margin:0 auto;padding:0 40px}
+.in{max-width:clamp(1320px,86vw,1760px);margin:0 auto;padding:0 40px}
 .hero{clip-path:inset(0)}
 .top,.hero{background:var(--ground);color:#fff;transition:background-color .6s}
 .top .in{display:flex;align-items:center;gap:10px;height:76px;font-weight:600}
@@ -66,6 +66,22 @@ h1{font-size:clamp(40px,4.500vw,64px);line-height:1;letter-spacing:-.04em;font-w
 .win iframe{display:block;width:100%;height:clamp(500px,100vh - 132px,720px);border:0;transition:opacity .25s}
 .win .away{opacity:0}
 @media (prefers-reduced-motion:no-preference){.tag{animation:plug .8s .3s cubic-bezier(.3,1.2,.5,1) backwards}@keyframes plug{from{transform:translateX(-44px)}}}
+/* Fills the first screen, whatever its size */
+@media(min-width:1120px){.hero{min-height:calc(100vh - 76px);display:grid;align-items:center}.hero .in{width:100%}}
+/* Big monitors: everything grows, not only the space around it */
+@media(min-width:1680px) and (min-height:860px){
+ .hero .in{column-gap:64px}
+ .pitch{padding-top:clamp(40px,7vh,110px)}
+ h1{font-size:clamp(76px,4.500vw,92px);margin-bottom:24px}
+ .lead{font-size:24px;margin-bottom:32px}
+ .top nav,.pick button,.btn,.go span{font-size:17px}
+ .pick{margin-bottom:36px}.pick button{height:46px;padding-inline:20px}
+ .tag{--out:-56px;padding:30px 32px}.tag::before,.tag::after{right:-74px;width:76px}
+ .code{font-size:16px}.code div{min-height:42px}.code input[type=text],.code select{height:42px}
+ .btn{min-height:50px;padding-inline:24px}
+ .win iframe{height:clamp(720px,100vh - 132px,1100px)}
+ .pic{height:380px;font-size:17px}.pic table{font-size:16px}
+}
 section.b{padding-block:120px 0}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 0 20px;text-wrap:balance}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;align-items:start}
